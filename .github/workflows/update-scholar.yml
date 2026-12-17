@@ -1,0 +1,82 @@
+name: Update Google Scholar metrics
+on:
+  schedule:
+    - cron: '27 1 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/update-scholar.yml']
+
+permissions:
+  contents: write
+concurrency: scholar-metrics
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read the public profile and save verified all-time metrics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64, html, json, os, re
+          from datetime import datetime
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+          from zoneinfo import ZoneInfo
+
+          profile = "https://scholar.google.com/citations?user=mx97udIAAAAJ&hl=en"
+          req = Request(profile, headers={"User-Agent": "ZihaoTangHomepage/1.0 (+https://tang3680.github.io/TangZihao/)"})
+          with urlopen(req, timeout=25) as response:
+              page = response.read().decode("utf-8", "replace")
+
+          def plain(fragment):
+              return " ".join(html.unescape(re.sub(r"<[^>]*>", "", fragment)).split())
+
+          def block(tag, ident):
+              match = re.search(fr'<{tag}\b[^>]*\bid=["\x27]{ident}["\x27][^>]*>(.*?)</{tag}>', page, re.S)
+              if not match:
+                  raise ValueError("Missing " + ident + ". Keeping the last verified metrics.")
+              return match[1]
+
+          if not plain(block("div", "gsc_prf_in")).startswith("Zihao Tang"):
+              raise ValueError("Unexpected profile")
+          table = block("table", "gsc_rsb_st")
+          headers = [plain(c) for c in re.findall(r'<th\b[^>]*>(.*?)</th>', table, re.S)]
+          if headers[1:2] != ["All"]:
+              raise ValueError("Missing all-time column")
+          totals = {}
+          for row in re.findall(r'<tr\b[^>]*>(.*?)</tr>', table, re.S):
+              cells = [plain(c) for c in re.findall(r'<td\b[^>]*>(.*?)</td>', row, re.S)]
+              if len(cells) >= 2 and cells[0] in ("Citations", "h-index", "i10-index"):
+                  totals[cells[0]] = int(cells[1].replace(",", ""))
+          c, h, i = (totals[key] for key in ("Citations", "h-index", "i10-index"))
+          if min(c, h, i) <= 0 or c < max(h*h, 10*i):
+              raise ValueError("Inconsistent metrics")
+          now = datetime.now(ZoneInfo("Asia/Singapore")).date().isoformat()
+          data = dict(user="mx97udIAAAAJ", citations=c, h=h, i10=i, checked=now)
+          print(data, flush=True)
+
+          url = "https://api.github.com/repos/" + os.environ["GITHUB_REPOSITORY"] + "/contents/scholar.json"
+          auth = {"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json"}
+          payload = {"message": "Refresh Google Scholar metrics for " + now, "branch": "main"}
+          try:
+              with urlopen(Request(url + "?ref=main", headers=auth), timeout=20) as response:
+                  previous = json.load(response)
+          except HTTPError as error:
+              if error.code != 404:
+                  raise
+          else:
+              old = json.loads(base64.b64decode(previous["content"]))
+              if old == data:
+                  print("Already current")
+                  raise SystemExit(0)
+              payload["sha"] = previous["sha"]
+          raw = json.dumps(data, indent=2) + "\n"
+          payload["content"] = base64.b64encode(raw.encode()).decode()
+          auth["Content-Type"] = "application/json"
+          with urlopen(Request(url, data=json.dumps(payload).encode(), headers=auth, method="PUT"), timeout=20) as response:
+              print("Saved scholar.json:", response.status)
+          PY
