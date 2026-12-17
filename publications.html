@@ -122,16 +122,24 @@
       hyphenate-limit-chars: 7 3 3;
     }
     main section + section {margin-top: 2.1em}
-    .scholar-panel {display: flex; align-items: center; flex-wrap: wrap; gap: 18px 32px; margin-top: 16px}
-    .scholar-panel .stats {margin: 0}
-    .annual-chart {margin: 0; flex: 1 1 310px; min-width: 0; font-variant-numeric: tabular-nums}
-    .annual-chart figcaption {font-size: .82em; font-weight: 600; color: var(--ink)}
+    .scholar-panel {display: flex; align-items: stretch; flex-wrap: wrap; gap: 16px 32px}
+    .scholar-summary {display: flex; flex-direction: column; justify-content: space-between; gap: 4px; min-width: 0}
+    .scholar-summary .stats {margin: 10px 0 0}
+    .scholar-summary .metrics-date {margin: 0}
+    .annual-chart {
+      margin: 0; flex: 1 1 310px; min-width: 0; font-variant-numeric: tabular-nums;
+      background: rgb(255 255 255 / 58%); border: 1px solid var(--line); border-radius: 7px;
+      padding: 9px 14px 7px; display: flex; flex-direction: column; justify-content: center;
+    }
+    :root[data-theme="dark"] .annual-chart {background: rgb(222 244 255 / 9%)}
+    .annual-chart figcaption {font-size: .82em; line-height: 1.2; font-weight: 600; color: var(--ink)}
+    @media (max-width: 480px) { .annual-chart {padding-inline: 8px} }
     .citation-plot {overflow-x: auto; font-size: clamp(11px, .72em, 14px); line-height: 1.4}
-    .citation-series {display: flex; position: relative; min-width: var(--series-width); padding-top: 24px}
-    .citation-series svg {position: absolute; left: 0; bottom: 24px; width: 100%; height: 100px; color: var(--accent); overflow: visible}
-    .citation-series > span {position: relative; flex: 1 0 0; min-width: 0; text-align: center; padding-top: 100px; color: var(--muted)}
-    .citation-series b {position: absolute; bottom: calc(34px + var(--level)); left: 50%; transform: translateX(-50%); color: var(--ink); font-weight: 600}
-    .citation-series i {position: absolute; width: 8px; height: 8px; left: 50%; bottom: calc(24px + var(--level)); transform: translate(-50%,50%); border-radius: 50%; background: var(--accent)}
+    .citation-series {--plot-height: 72px; display: flex; position: relative; min-width: var(--series-width); padding-top: 24px}
+    .citation-series svg {position: absolute; left: 0; bottom: 24px; width: 100%; height: var(--plot-height); color: var(--accent); overflow: visible}
+    .citation-series > span {position: relative; flex: 1 0 0; min-width: 0; text-align: center; padding-top: var(--plot-height); color: var(--muted)}
+    .citation-series b {position: absolute; bottom: calc(34px + var(--plot-height) * var(--level) / 100); left: 50%; transform: translateX(-50%); color: var(--ink); font-weight: 600}
+    .citation-series i {position: absolute; width: 8px; height: 8px; left: 50%; bottom: calc(24px + var(--plot-height) * var(--level) / 100); transform: translate(-50%,50%); border-radius: 50%; background: var(--accent)}
     .citation-series time {display: block; height: 24px; border-top: 1px solid var(--line); padding-top: 5px}
     .stats {display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 15px 0 0; font-size: .92em}
     .stats strong {font-variant-numeric: tabular-nums}
@@ -408,9 +416,9 @@
       </ul>
     </aside>
     <main id="publications">
-      <h1>Publications</h1>
         <div class="scholar-panel">
-          <div>
+          <div class="scholar-summary">
+            <h1>Publications</h1>
             <div class="stats">
               <span><strong data-scholar="citations">314</strong> citations</span>
               <span>h-index <strong data-scholar="h">9</strong></span>
@@ -425,13 +433,13 @@
                 <svg viewBox="0 0 700 100" preserveAspectRatio="none" aria-hidden="true">
                   <polyline points="50,90.235 150,91.118 250,77.000 350,62.000 450,26.706 550,22.294 650,2.000" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
                 </svg>
-                <span style="--level:9.765px"><b>2</b><i></i><time datetime="2020">2020</time></span>
-                <span style="--level:8.882px"><b>1</b><i></i><time datetime="2021">2021</time></span>
-                <span style="--level:23px"><b>17</b><i></i><time datetime="2022">2022</time></span>
-                <span style="--level:38px"><b>34</b><i></i><time datetime="2023">2023</time></span>
-                <span style="--level:73.294px"><b>74</b><i></i><time datetime="2024">2024</time></span>
-                <span style="--level:77.706px"><b>79</b><i></i><time datetime="2025">2025</time></span>
-                <span style="--level:98px"><b>102</b><i></i><time datetime="2026">2026</time></span>
+                <span style="--level:9.765"><b>2</b><i></i><time datetime="2020">2020</time></span>
+                <span style="--level:8.882"><b>1</b><i></i><time datetime="2021">2021</time></span>
+                <span style="--level:23"><b>17</b><i></i><time datetime="2022">2022</time></span>
+                <span style="--level:38"><b>34</b><i></i><time datetime="2023">2023</time></span>
+                <span style="--level:73.294"><b>74</b><i></i><time datetime="2024">2024</time></span>
+                <span style="--level:77.706"><b>79</b><i></i><time datetime="2025">2025</time></span>
+                <span style="--level:98"><b>102</b><i></i><time datetime="2026">2026</time></span>
               </div>
             </div>
           </figure>
@@ -690,7 +698,7 @@
           const points = levels.map((level, i) => (100 * i + 50) + ',' + (100 - level));
           const columns = entries.map(([year, count], index) => {
             const column = document.createElement('span');
-            column.style.setProperty('--level', levels[index] + 'px');
+            column.style.setProperty('--level', levels[index]);
             const label = document.createElement('b');
             label.textContent = count.toLocaleString('en-US');
             const date = document.createElement('time');
