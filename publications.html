@@ -127,19 +127,20 @@
     .scholar-summary .stats {margin: 10px 0 0}
     .scholar-summary .metrics-date {margin: 0}
     .annual-chart {
+      --chart-color: #000;
       margin: 0; flex: 1 1 310px; min-width: 0; font-variant-numeric: tabular-nums;
       background: rgb(255 255 255 / 58%); border: 1px solid var(--line); border-radius: 7px;
       padding: 9px 14px 7px; display: flex; flex-direction: column; justify-content: center;
     }
-    :root[data-theme="dark"] .annual-chart {background: rgb(222 244 255 / 9%)}
+    :root[data-theme="dark"] .annual-chart {--chart-color: #fff; background: rgb(222 244 255 / 9%)}
     .annual-chart figcaption {font-size: .82em; line-height: 1.2; font-weight: 600; color: var(--ink)}
     @media (max-width: 480px) { .annual-chart {padding-inline: 8px} }
     .citation-plot {overflow-x: auto; font-size: clamp(11px, .72em, 14px); line-height: 1.4}
     .citation-series {--plot-height: 72px; display: flex; position: relative; min-width: var(--series-width); padding-top: 24px}
-    .citation-series svg {position: absolute; left: 0; bottom: 24px; width: 100%; height: var(--plot-height); color: var(--accent); overflow: visible}
+    .citation-series svg {position: absolute; left: 0; bottom: 24px; width: 100%; height: var(--plot-height); color: var(--chart-color); overflow: visible}
     .citation-series > span {position: relative; flex: 1 0 0; min-width: 0; text-align: center; padding-top: var(--plot-height); color: var(--muted)}
     .citation-series b {position: absolute; bottom: calc(34px + var(--plot-height) * var(--level) / 100); left: 50%; transform: translateX(-50%); color: var(--ink); font-weight: 600}
-    .citation-series i {position: absolute; width: 8px; height: 8px; left: 50%; bottom: calc(24px + var(--plot-height) * var(--level) / 100); transform: translate(-50%,50%); border-radius: 50%; background: var(--accent)}
+    .citation-series i {position: absolute; width: 8px; height: 8px; left: 50%; bottom: calc(24px + var(--plot-height) * var(--level) / 100); transform: translate(-50%,50%); border-radius: 50%; background: var(--chart-color)}
     .citation-series time {display: block; height: 24px; border-top: 1px solid var(--line); padding-top: 5px}
     .stats {display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 15px 0 0; font-size: .92em}
     .stats strong {font-variant-numeric: tabular-nums}
