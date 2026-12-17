@@ -112,7 +112,7 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(390px, 1.08fr);
+      grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.7fr);
       gap: 42px;
       align-items: center;
     }
@@ -145,6 +145,7 @@
       font-size: clamp(42px, 6vw, 70px);
       line-height: 0.98;
       letter-spacing: -2.3px;
+      text-wrap: balance;
     }
 
     .hero-subtitle {
@@ -216,7 +217,7 @@
       display: block;
       justify-self: center;
       width: 100%;
-      max-width: 448px;
+      max-width: 320px;
       height: auto;
       background: #fff;
       border: 1px solid var(--line);
@@ -555,6 +556,10 @@
     }
 
     @media (max-width: 620px) {
+      .hero-portrait {
+        max-width: 248px;
+      }
+
       .wrap {
         padding: 0 16px;
       }
@@ -628,7 +633,7 @@
     <div class="wrap hero-grid">
       <div>
         <div class="eyebrow"><span class="pulse"></span> Research Fellow, National University of Singapore</div>
-        <h1>Coastal and Hydraulic Engineering for Safer Water Infrastructure</h1>
+        <h1>Engineering for Climate-Resilient Water Infrastructure</h1>
         <p class="hero-subtitle">
           I investigate scour, sediment transport, morphodynamics and coastal hazards by integrating laboratory experiments,
           computational fluid dynamics and data driven modelling.
