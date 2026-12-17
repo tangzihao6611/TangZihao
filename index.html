@@ -216,7 +216,7 @@
     .art-credit {display: block; margin-top: 3px; font-size: max(12px, .84em)}
     .affiliation {
       display: grid;
-      grid-template-columns: clamp(204px, 29%, 272px) minmax(0, 1fr);
+      grid-template-columns: 136px minmax(0, 1fr);
       align-items: center;
       gap: 24px;
       padding: 20px 0;
@@ -224,27 +224,16 @@
     }
     .affiliation + .affiliation {border-top: 1px solid var(--line)}
     .school-mark {
-      width: 100%;
-      aspect-ratio: 2.8;
-      display: grid;
-      place-items: center start;
+      width: 100%; aspect-ratio: 16 / 9; display: grid; place-items: center;
       grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-      background: rgb(255 255 255 / 33%);
-      border-radius: 6px;
+      background: rgb(255 255 255 / 33%); border-radius: 6px; overflow: hidden;
     }
     :root[data-theme="dark"] .school-mark {background: rgb(255 255 255 / 82%)}
-    .school-mark img {
-      display: block;
-      height: auto;
-      max-height: 100%;
-      object-fit: contain;
-      mix-blend-mode: multiply;
-    }
-    /* Align the visible left edges and heights, accounting for whitespace in each file. */
-    .school-mark.nus img {width: 42%; margin-left: 5.6%}
-    .school-mark.uoa img {width: 53%; margin-left: 3.8%}
-    .school-mark.hhu img {width: 64%; margin-left: 5.5%}
-    .school-mark.heu img {width: 98%; margin-left: 1.2%}
+    .school-mark img {mix-blend-mode: multiply; width: 100%; height: 100%; object-fit: contain; display: block}
+    .school-mark.nus img {width: 82%; height: auto}
+    .school-mark.uoa img {width: 96%; height: auto}
+    .school-mark.hhu img {width: 92%; height: auto}
+    .school-mark.heu img {width: 100%; height: auto}
     .affiliation h3 {font-size: 1.04em; line-height: 1.36; margin-bottom: 3px}
     .affiliation .time {display: block; margin-bottom: 4px; font-size: .86em}
     .affiliation p {margin: 0; color: var(--muted); font-size: .92em}
@@ -255,8 +244,8 @@
       .theme {margin-left: 12px}
     }
     @media (max-width: 580px) {
-      .affiliation {grid-template-columns: minmax(0, 1fr); gap: 12px}
-      .school-mark {width: min(224px, 100%)}
+      .affiliation {grid-template-columns: 94px minmax(0, 1fr); gap: 13px; align-items: start}
+      .school-mark {margin-top: 5px}
       .affiliation .time {font-size: .82em}
     }
   </style>
@@ -267,13 +256,13 @@
 <body id="home">
   <header class="masthead">
     <div class="shell">
-      <a class="brand" href="#home" aria-current="location">Zihao Tang</a>
+      <a class="brand" href="#home" aria-current="location">Zihao Tang, PhD</a>
       <button type="button" class="menu" aria-controls="nav" aria-expanded="false" aria-label="Navigation menu"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v2H2zm0 7h20v2H2zm0 7h20v2H2z"/></svg></button>
       <nav id="nav" aria-label="Main">
-        <a href="#publications">Publications</a>
-        <a href="#awards">Awards</a>
         <a href="#appointments">Appointments</a>
         <a href="#education">Education</a>
+        <a href="#publications">Publications</a>
+        <a href="#awards">Awards</a>
         <a href="#teaching-service">Teaching &amp; Service</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -303,6 +292,58 @@
         <p>I am a Research Fellow at the National University of Singapore (NUS). I study how flowing water moves sediment around bridges, offshore wind turbines and coastal structures, and how the resulting changes to the bed affect structural stability.</p>
         <p>My PhD research at the University of Auckland focused on protecting offshore wind turbine monopile foundations against local scour. At NUS, I use computational fluid dynamics (CFD) to study coastal erosion and sediment transport. I combine laboratory experiments, numerical modelling in OpenFOAM and machine learning to investigate turbulence, bed evolution and coastal hazards.</p>
       </section>
+
+    <section id="appointments">
+      <h2 id="profile">Appointments</h2>
+      <div class="affiliation">
+        <div class="school-mark nus">
+          <img src="https://nus.edu.sg/images/default-source/base/logo.png" alt="National University of Singapore logo" decoding="async" referrerpolicy="no-referrer">
+        </div>
+        <div>
+          <span class="time">Jul 2024 to present</span>
+          <h3>Research Fellow</h3>
+          <div>National University of Singapore</div>
+          <p>CFD modelling of coastal erosion and sediment transport.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="affiliation">
+        <div class="school-mark uoa">
+          <img src="https://www.exeter.ac.uk/v8media/specificsites/future17/Auckland-930x500.jpg" alt="The University of Auckland logo" decoding="async" referrerpolicy="no-referrer">
+        </div>
+        <div>
+          <span class="time">Oct 2019 to Feb 2024</span>
+          <h3>PhD in Civil Engineering</h3>
+          <div>The University of Auckland</div>
+          <p>Scour countermeasures for offshore wind turbine monopile foundations.</p>
+        </div>
+      </div>
+      <div class="affiliation">
+        <div class="school-mark hhu">
+          <img src="https://en.hhu.edu.cn/_upload/site/00/07/7/logo.png" alt="Hohai University logo" decoding="async" referrerpolicy="no-referrer">
+        </div>
+        <div>
+          <span class="time">Sep 2016 to Aug 2019</span>
+          <h3>Master of Engineering</h3>
+          <div>Hohai University</div>
+          <p>Coastal and Hydraulic Engineering.</p>
+        </div>
+      </div>
+      <div class="affiliation">
+        <div class="school-mark heu">
+          <img src="https://dwxcb.hrbeu.edu.cn/_upload/article/images/33/2e/5c91d223442590b9e8f154801cb6/3c94e241-9177-4694-b61d-7a9d548a0868.jpg" alt="Harbin Engineering University logo" decoding="async" referrerpolicy="no-referrer">
+        </div>
+        <div>
+          <span class="time">Sep 2012 to Aug 2016</span>
+          <h3>Bachelor of Engineering</h3>
+          <div>Harbin Engineering University</div>
+          <p>Coastal and Hydraulic Engineering.</p>
+        </div>
+      </div>
+    </section>
 
       <section id="publications">
         <h2>Selected Publications</h2>
@@ -440,58 +481,6 @@
         <div class="award">
           <div class="award-year">2021</div>
           <p>Best Journal Paper Award, Journal of Hohai University: Natural Sciences.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="appointments">
-      <h2 id="profile">Appointments</h2>
-      <div class="affiliation">
-        <div class="school-mark nus">
-          <img src="https://nus.edu.sg/images/default-source/base/logo.png" alt="National University of Singapore logo" decoding="async" referrerpolicy="no-referrer">
-        </div>
-        <div>
-          <span class="time">Jul 2024 to present</span>
-          <h3>Research Fellow</h3>
-          <div>National University of Singapore</div>
-          <p>CFD modelling of coastal erosion and sediment transport.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="education">
-      <h2>Education</h2>
-      <div class="affiliation">
-        <div class="school-mark uoa">
-          <img src="https://www.exeter.ac.uk/v8media/specificsites/future17/Auckland-930x500.jpg" alt="The University of Auckland logo" decoding="async" referrerpolicy="no-referrer">
-        </div>
-        <div>
-          <span class="time">Oct 2019 to Feb 2024</span>
-          <h3>PhD in Civil Engineering</h3>
-          <div>The University of Auckland</div>
-          <p>Scour countermeasures for offshore wind turbine monopile foundations.</p>
-        </div>
-      </div>
-      <div class="affiliation">
-        <div class="school-mark hhu">
-          <img src="https://en.hhu.edu.cn/_upload/site/00/07/7/logo.png" alt="Hohai University logo" decoding="async" referrerpolicy="no-referrer">
-        </div>
-        <div>
-          <span class="time">Sep 2016 to Aug 2019</span>
-          <h3>Master of Engineering</h3>
-          <div>Hohai University</div>
-          <p>Coastal and Hydraulic Engineering.</p>
-        </div>
-      </div>
-      <div class="affiliation">
-        <div class="school-mark heu">
-          <img src="https://dwxcb.hrbeu.edu.cn/_upload/article/images/33/2e/5c91d223442590b9e8f154801cb6/3c94e241-9177-4694-b61d-7a9d548a0868.jpg" alt="Harbin Engineering University logo" decoding="async" referrerpolicy="no-referrer">
-        </div>
-        <div>
-          <span class="time">Sep 2012 to Aug 2016</span>
-          <h3>Bachelor of Engineering</h3>
-          <div>Harbin Engineering University</div>
-          <p>Coastal and Hydraulic Engineering.</p>
         </div>
       </div>
     </section>
