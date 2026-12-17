@@ -213,6 +213,7 @@
     @media print, (forced-colors: active) {
       body::before {display: none}
     }
+    .art-credit {display: block; margin-top: 3px; font-size: max(12px, .84em)}
     .affiliation {
       display: grid;
       grid-template-columns: 136px minmax(0, 1fr);
@@ -224,12 +225,13 @@
     .affiliation + .affiliation {border-top: 1px solid var(--line)}
     .school-mark {
       width: 100%; aspect-ratio: 16 / 9; display: grid; place-items: center;
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
       background: #fff; border-radius: 6px; overflow: hidden;
     }
     .school-mark img {width: 100%; height: 100%; object-fit: contain; display: block}
     .school-mark.nus img {width: 82%; height: auto}
-    .school-mark.seal {width: 76px; aspect-ratio: 1; justify-self: center; border-radius: 50%}
-    .school-mark.seal img {width: 90%; height: 90%}
+    .school-mark.uoa img {transform: scale(1.39)}
+    .school-mark.seal img {width: 100%; height: 94%}
     .affiliation h3 {font-size: 1.04em; line-height: 1.36; margin-bottom: 3px}
     .affiliation .time {display: block; margin-bottom: 4px; font-size: .86em}
     .affiliation p {margin: 0; color: var(--muted); font-size: .92em}
@@ -242,7 +244,6 @@
     @media (max-width: 580px) {
       .affiliation {grid-template-columns: 94px minmax(0, 1fr); gap: 13px; align-items: start}
       .school-mark {margin-top: 5px}
-      .school-mark.seal {width: 58px}
       .affiliation .time {font-size: .82em}
     }
   </style>
@@ -296,7 +297,6 @@
           <span><strong data-scholar="citations">314</strong> citations</span>
           <span>h-index <strong data-scholar="h">9</strong></span>
           <span>i10-index <strong data-scholar="i10">9</strong></span>
-          <span><strong data-selected>10</strong> selected papers</span>
         </div>
         <p class="metrics-date"><a href="https://scholar.google.com/citations?user=mx97udIAAAAJ&amp;hl=en">Google Scholar</a> · Last checked <time data-checked datetime="2026-12-17">17 Dec 2026</time></p>
       <h3 class="pub-year" id="publications-2026">2026</h3>
@@ -525,7 +525,12 @@
   </main>
 
   </div>
-  <footer><div class="shell">© 2026 Zihao Tang. Built with GitHub Pages.</div></footer>
+  <footer>
+    <div class="shell">
+      © 2026 Zihao Tang. Built with GitHub Pages.
+      <small class="art-credit">Background artwork · Claude Monet, <cite>Stormy Sea</cite></small>
+    </div>
+  </footer>
   <script>
     (() => {
       const theme = document.querySelector('.theme');
@@ -579,9 +584,6 @@
   </script>
     <script>
       (() => {
-        const selected = document.querySelectorAll('#publications article.publication').length;
-        document.querySelector('[data-selected]').textContent = selected;
-
         const render = data => {
           if (data.user !== 'mx97udIAAAAJ' ||
               ![data.citations, data.h, data.i10].every(n => Number.isSafeInteger(n) && n > 0) ||
