@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Read the public profile and save verified all-time metrics
+      - name: Read the public profile and save verified totals and annual citation counts
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -26,6 +26,18 @@ jobs:
           from urllib.error import HTTPError
           from urllib.request import Request, urlopen
           from zoneinfo import ZoneInfo
+
+          def read_annual(page):
+              def labels(css):
+                  pattern = r"""<span\b[^>]*\bclass=["']""" + css + r"""["'][^>]*>\s*([\d,]+)\s*</span>"""
+                  return [int(s.replace(",", "")) for s in re.findall(pattern, page)]
+              years = labels("gsc_g_t")
+              counts = labels("gsc_g_al")
+              if (not years or len(years) != len(counts) or not any(counts)
+                      or years != list(range(years[0], years[-1] + 1))
+                      or years[0] < 2020 or years[-1] < 2026):
+                  raise ValueError("Invalid annual citation chart")
+              return {str(y): n for y, n in zip(years, counts)}
 
           def fetch_metrics():
               profile = "https://scholar.google.com/citations?user=mx97udIAAAAJ&hl=en"
@@ -57,7 +69,7 @@ jobs:
               if min(c, h, i) <= 0 or c < max(h*h, 10*i):
                   raise ValueError("Inconsistent metrics")
               now = datetime.now(ZoneInfo("Asia/Singapore")).date().isoformat()
-              data = dict(user="mx97udIAAAAJ", citations=c, h=h, i10=i, checked=now)
+              data = dict(user="mx97udIAAAAJ", citations=c, h=h, i10=i, checked=now, annual=read_annual(page))
               return data
 
           try:
@@ -76,14 +88,17 @@ jobs:
               if error.code != 404:
                   raise
               if data is None:
-                  # All-time totals verified in the public profile before first publication.
-                  data = dict(user="mx97udIAAAAJ", citations=314, h=9, i10=9, checked="2026-12-17")
+                  raise SystemExit(0)
           else:
               if data is None:
                   raise SystemExit(0)
               old = json.loads(base64.b64decode(previous["content"]))
               if old["checked"] > data["checked"]:
                   raise ValueError("Unexpected date regression")
+              history = old.get("annual", {})
+              if history and max(data["annual"]) < max(history):
+                  raise ValueError("Annual chart is out of date")
+              data["annual"] = {**history, **data["annual"]}
               if old == data:
                   print("Already current")
                   raise SystemExit(0)
