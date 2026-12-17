@@ -29,7 +29,7 @@ jobs:
 
           def fetch_metrics():
               profile = "https://scholar.google.com/citations?user=mx97udIAAAAJ&hl=en"
-              req = Request(profile, headers={"User-Agent": "ZihaoTangHomepage/1.0 (+https://tang3680.github.io/TangZihao/)"})
+              req = Request(profile, headers={"User-Agent": "ZihaoTangHomepage/1.0 (+https://tangzihao6611.github.io/TangZihao/)"})
               with urlopen(req, timeout=25) as response:
                   page = response.read().decode("utf-8", "replace")
 
