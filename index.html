@@ -295,7 +295,27 @@
     }
   </style>
   <script>
-    try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
+    // Singapore city centre. UTC timestamps give the same result in every visitor's time zone.
+    // Solar coordinates: https://aa.usno.navy.mil/faq/sun_approx
+    function singaporeTheme(ms) {
+      const rad = Math.PI / 180;
+      const latitude = 1.29 * rad;
+      const longitude = 103.85;
+      const days = ms / 86400000 - 10957.5; // Days since J2000.0
+      const anomaly = (357.529 + 0.98560028 * days) * rad;
+      const mean = (280.459 + 0.98564736 * days) % 360;
+      const ecliptic = (mean + 1.915 * Math.sin(anomaly) + 0.020 * Math.sin(2 * anomaly)) * rad;
+      const tilt = (23.439 - 0.00000036 * days) * rad;
+      const ra = Math.atan2(Math.cos(tilt) * Math.sin(ecliptic), Math.cos(ecliptic));
+      const declination = Math.asin(Math.sin(tilt) * Math.sin(ecliptic));
+      const utcDegrees = (ms % 86400000) / 240000;
+      const hourAngle = (utcDegrees + longitude + mean - 180) * rad - ra;
+      const altitudeSine = Math.sin(latitude) * Math.sin(declination)
+        + Math.cos(latitude) * Math.cos(declination) * Math.cos(hourAngle);
+      // Standard sunrise/sunset accounts for atmospheric refraction and the solar radius.
+      return altitudeSine >= Math.sin(-0.833 * rad) ? 'light' : 'dark';
+    }
+    document.documentElement.dataset.theme = singaporeTheme(Date.now());
   </script>
 </head>
 <body id="home">
@@ -603,12 +623,42 @@
     (() => {
       const theme = document.querySelector('.theme');
       const root = document.documentElement;
-      const updateButton = () => theme.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
-      updateButton();
+      let timer;
+      let nextChange = 0;
+      function showTheme(mode) {
+        root.dataset.theme = mode;
+        theme.setAttribute('aria-pressed', String(mode === 'dark'));
+      }
+      function syncTheme() {
+        const now = Date.now();
+        clearTimeout(timer);
+        if (now >= nextChange) {
+          const mode = singaporeTheme(now);
+          showTheme(mode);
+          // Singapore has one sunrise and one sunset daily, each about 12 hours apart.
+          // Bracket the next change in hourly steps, then narrow it to one second.
+          let start = now;
+          let end = now + 3600000;
+          while (singaporeTheme(end) === mode && end < now + 15 * 3600000) {
+            start = end;
+            end += 3600000;
+          }
+          while (end - start > 1000) {
+            const mid = Math.floor((start + end) / 2);
+            if (singaporeTheme(mid) === mode) start = mid;
+            else end = mid;
+          }
+          nextChange = end;
+        }
+        timer = setTimeout(syncTheme, Math.max(1, nextChange - Date.now()));
+      }
+      syncTheme();
+      window.addEventListener('pageshow', syncTheme);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) syncTheme();
+      });
       theme.addEventListener('click', () => {
-        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-        updateButton();
-        try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+        showTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
       });
       const nav = document.getElementById('nav');
       const menu = document.querySelector('.menu');
