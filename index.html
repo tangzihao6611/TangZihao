@@ -204,7 +204,8 @@
       --muted: #cedee6;
       --line: rgb(210 232 243 / 22%);
       --accent: #8fe6df;
-      --sea-opacity: .36;
+      --sea-opacity: .46;
+      --sea-mask: linear-gradient(90deg, #000, rgb(0 0 0 / 56%) 10%, rgb(0 0 0 / 42%) 26%, rgb(0 0 0 / 42%) 79%, #000);
       --masthead-paper: rgb(12 25 34 / 92%);
     }
     body {isolation: isolate}
@@ -218,6 +219,16 @@
       opacity: var(--sea-opacity);
       -webkit-mask-image: var(--sea-mask);
       mask-image: var(--sea-mask);
+    }
+    :root[data-theme="dark"] body::before {
+      background-image: url("./van-gogh-seascape.svg");
+      background-position: 40% 8%;
+    }
+    :root[data-theme="dark"] .day-art, :root:not([data-theme="dark"]) .night-art {display: none}
+    @media (max-width: 968px) {
+      :root[data-theme="dark"] {
+        --sea-mask: linear-gradient(180deg, rgb(0 0 0 / 62%), rgb(0 0 0 / 40%) 32%, rgb(0 0 0 / 40%) 82%, rgb(0 0 0 / 54%));
+      }
     }
     .masthead {background: var(--masthead-paper)}
     @media (max-width: 1200px) {
@@ -585,7 +596,7 @@
   <footer>
     <div class="shell">
       <span>© 2026 Zihao Tang. Built with GitHub Pages.</span>
-      <small class="art-credit">Background artwork · Claude Monet, <cite>Stormy Sea</cite></small>
+      <small class="art-credit">Background artwork · <span class="day-art">Claude Monet, <cite>Stormy Sea</cite></span><span class="night-art">Vincent van Gogh, <cite>Seascape near Les Saintes-Maries-de-la-Mer</cite></span></small>
     </div>
   </footer>
   <script>
