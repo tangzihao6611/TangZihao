@@ -101,10 +101,9 @@
     h1 {text-wrap: balance}
     main p {margin: 1em 0 0}
     .research-keywords {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px 12px; margin-top: 1.2em; font-size: .92em;
+      display: grid; grid-template-columns: minmax(0, 1fr);
+      gap: 8px; margin-top: 1.2em; font-size: .92em;
     }
-    .research-keywords strong {grid-column: 1 / -1}
     .research-keywords span {
       display: flex; align-items: center; padding: .55em .85em;
       line-height: 1.4; color: #263b45; background: rgb(255 255 255 / 33%);
@@ -112,7 +111,7 @@
     }
     :root[data-theme="dark"] .research-keywords span {background: rgb(255 255 255 / 82%)}
     @media (max-width: 760px) {
-      .research-keywords {grid-template-columns: minmax(0, 1fr); gap: 6px}
+      .research-keywords {gap: 6px}
     }
     #about p {
       text-align: justify;
