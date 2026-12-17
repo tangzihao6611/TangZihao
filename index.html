@@ -309,7 +309,7 @@
       border-top: 1px solid var(--line);
     }
 
-    .timeline:first-child {
+    .section-head + .timeline {
       border-top: 0;
       padding-top: 0;
     }
@@ -354,6 +354,26 @@
       line-height: 1.15;
     }
 
+    .pub-year {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin: 30px 0 14px;
+      color: var(--deep);
+      font-size: 26px;
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      scroll-margin-top: 120px;
+    }
+
+    .pub-year::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
     .publication-list {
       display: grid;
       gap: 14px;
@@ -361,24 +381,32 @@
 
     .publication {
       display: grid;
-      grid-template-columns: 92px 1fr;
-      gap: 16px;
-      padding: 18px;
+      grid-template-columns: 90px minmax(0, 1fr);
+      align-items: center;
+      gap: 22px;
+      padding: 18px 22px;
       border: 1px solid var(--line);
-      border-radius: 22px;
-      background: #ffffff;
+      border-radius: 18px;
+      background: #fff;
     }
 
-    .year {
-      display: grid;
-      place-items: center;
+    .journal-cover {
+      display: block;
       align-self: start;
-      min-height: 76px;
-      border-radius: 18px;
-      color: white;
-      background: linear-gradient(135deg, var(--ocean), var(--blue));
-      font-size: 22px;
-      font-weight: 900;
+    }
+
+    .journal-cover img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 2px 5px 5px 2px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.15);
+      color: var(--deep);
+      font-size: 12px;
+    }
+
+    .journal-cover:hover img {
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.24);
     }
 
     .pub-title {
@@ -438,24 +466,17 @@
 
     .contact-grid {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 18px;
-      align-items: stretch;
-    }
-
-    .contact-card {
-      border-radius: 24px;
-      border: 1px solid var(--line);
-      background: #ffffff;
-      padding: 22px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 36px;
     }
 
     .contact-line {
       display: grid;
-      grid-template-columns: 120px 1fr;
-      gap: 14px;
+      grid-template-columns: 100px minmax(0, 1fr);
+      gap: 12px;
       padding: 10px 0;
       border-top: 1px solid var(--line);
+      overflow-wrap: anywhere;
     }
 
     .contact-line:first-child {
@@ -528,11 +549,28 @@
       }
 
       .publication {
-        grid-template-columns: 1fr;
+        grid-template-columns: 66px minmax(0, 1fr);
+        gap: 12px;
+        padding: 14px;
+        overflow-wrap: anywhere;
       }
 
-      .year {
-        width: 92px;
+      .publication > div {
+        display: contents;
+      }
+
+      .publication .pub-title {
+        font-size: 16px;
+      }
+
+      .publication .pub-meta,
+      .publication .pub-links {
+        grid-column: 1 / -1;
+        margin-top: 0;
+      }
+
+      .publication .pub-links {
+        gap: 6px;
       }
 
       .timeline {
@@ -557,7 +595,7 @@
       <div class="nav-links">
         <a href="#about">About</a>
         <a href="#publications">Publications</a>
-        <a href="#profile">Profile</a>
+        <a href="#profile">Background</a>
         <a href="#contact">Contact</a>
       </div>
     </div>
@@ -659,9 +697,10 @@
       </div>
 
       <p class="metrics-date"><a href="https://scholar.google.com/citations?user=mx97udIAAAAJ&hl=en">Google Scholar</a> · Last checked <time data-checked datetime="2026-12-17">17 Dec 2026</time></p>
-      <div class="publication-list">
+      <h3 class="pub-year" id="publications-2026">2026</h3>
+      <div class="publication-list" role="group" aria-labelledby="publications-2026">
         <article class="publication">
-          <div class="year">2026</div>
+          <a class="journal-cover" href="https://doi.org/10.1016/j.coastaleng.2025.104936" aria-label="Open article in Coastal Engineering"><img src="https://secure-ecsd.elsevier.com/covers/80/Tango2/largest/03783839.jpg" alt="Coastal Engineering journal cover" title="Coastal Engineering · Representative journal cover" width="90" height="120" referrerpolicy="no-referrer" /></a>
           <div>
             <div class="pub-title">Numerical investigation of vertical contraction scour beneath solid and porous obstacles under steady current</div>
             <div class="pub-meta">Tang, Z. and Li, Y. P. Coastal Engineering, 205, 104936.</div>
@@ -670,7 +709,7 @@
         </article>
 
         <article class="publication">
-          <div class="year">2026</div>
+          <a class="journal-cover" href="https://doi.org/10.1016/j.oceaneng.2026.124597" aria-label="Open article in Ocean Engineering"><img src="https://secure-ecsd.elsevier.com/covers/80/Tango2/largest/00298018.jpg" alt="Ocean Engineering journal cover" title="Ocean Engineering · Representative journal cover" width="90" height="120" referrerpolicy="no-referrer" /></a>
           <div>
             <div class="pub-title">Effects of flow intensity and vibration flow alignment angle on riprap protection around a vibrating monopile: An experimental study</div>
             <div class="pub-meta">Tang, Z., Melville, B. W., Shamseldin, A. Y. and Guan, D. Ocean Engineering, 353, 124597.</div>
@@ -679,16 +718,19 @@
         </article>
 
         <article class="publication">
-          <div class="year">2026</div>
+          <a class="journal-cover" href="https://doi.org/10.1061/JHEND8.HYENG-14675" aria-label="Open article in Journal of Hydraulic Engineering"><img src="https://www.asce.org/-/media/asce-images-and-files/communities/institutes-and-technical-groups/environmental-and-water-resources/images/journal-hydraulic-engineering.jpg?cx=0&amp;cy=0&amp;cw=408&amp;ch=556&amp;hash=B83B41416582D367CAED70DC257DAC41" alt="Journal of Hydraulic Engineering journal cover" title="Journal of Hydraulic Engineering · Representative journal cover" width="90" height="120" referrerpolicy="no-referrer" /></a>
           <div>
             <div class="pub-title">Flood inundation induced bridge pressure scour: Developing new prediction equations and exploring machine learning methods</div>
             <div class="pub-meta">Tang, Z., Yang, Y., Melville, B. W. and Xie, Y. Journal of Hydraulic Engineering, 152(3), 04026004.</div>
             <div class="pub-links"><a class="small-link" href="https://doi.org/10.1061/JHEND8.HYENG-14675">DOI</a><span class="small-link">Bridge pressure scour</span><span class="small-link">XGBoost</span></div>
           </div>
         </article>
+      </div>
 
+      <h3 class="pub-year" id="publications-2025">2025</h3>
+      <div class="publication-list" role="group" aria-labelledby="publications-2025">
         <article class="publication">
-          <div class="year">2025</div>
+          <a class="journal-cover" href="https://doi.org/10.1016/j.jhydrol.2025.132852" aria-label="Open article in Journal of Hydrology"><img src="https://secure-ecsd.elsevier.com/covers/80/Tango2/largest/00221694.jpg" alt="Journal of Hydrology journal cover" title="Journal of Hydrology · Representative journal cover" width="90" height="120" referrerpolicy="no-referrer" /></a>
           <div>
             <div class="pub-title">Multi resolution reconstruction of longitudinal streambed footprints using embedded sparse convolutional autoencoders</div>
             <div class="pub-meta">Yang, Y., Tang, Z., Shao, D. and Xu, Z. Journal of Hydrology, 654, 132852.</div>
@@ -697,43 +739,52 @@
         </article>
 
         <article class="publication">
-          <div class="year">2025</div>
+          <a class="journal-cover" href="https://doi.org/10.1016/j.ijsrc.2025.05.003" aria-label="Open article in International Journal of Sediment Research"><img src="https://ars.els-cdn.com/content/image/X10016279.jpg" alt="International Journal of Sediment Research journal cover" title="International Journal of Sediment Research · Representative journal cover" width="90" height="120" referrerpolicy="no-referrer" /></a>
           <div>
             <div class="pub-title">Performance of microbially induced calcite precipitation as a local scour countermeasure for offshore wind turbine monopile foundations</div>
             <div class="pub-meta">Tang, Z., Melville, B. W., Singhal, N., Shamseldin, A. Y., Cheng, L. and Guan, D. International Journal of Sediment Research.</div>
             <div class="pub-links"><a class="small-link" href="https://doi.org/10.1016/j.ijsrc.2025.05.003">DOI</a><span class="small-link">MICP</span><span class="small-link">Bio cementation</span></div>
           </div>
         </article>
+      </div>
 
+      <h3 class="pub-year" id="publications-2024">2024</h3>
+      <div class="publication-list" role="group" aria-labelledby="publications-2024">
         <article class="publication">
-          <div class="year">2024</div>
+          <a class="journal-cover" href="https://doi.org/10.1016/j.oceaneng.2024.117369" aria-label="Open article in Ocean Engineering"><img src="https://secure-ecsd.elsevier.com/covers/80/Tango2/largest/00298018.jpg" alt="Ocean Engineering journal cover" title="Ocean Engineering · Representative journal cover" width="90" height="120" referrerpolicy="no-referrer" /></a>
           <div>
             <div class="pub-title">Experimental study of bed solidification method as local scour countermeasure for monopile foundations</div>
             <div class="pub-meta">Tang, Z., Melville, B. W., Shamseldin, A. Y., Guan, D. and Singhal, N. Ocean Engineering, 299, 117369.</div>
             <div class="pub-links"><a class="small-link" href="https://doi.org/10.1016/j.oceaneng.2024.117369">DOI</a><span class="small-link">Bed solidification</span><span class="small-link">Scour topography</span></div>
           </div>
         </article>
+      </div>
 
+      <h3 class="pub-year" id="publications-2023">2023</h3>
+      <div class="publication-list" role="group" aria-labelledby="publications-2023">
         <article class="publication">
-          <div class="year">2023</div>
+          <a class="journal-cover" href="https://doi.org/10.1016/j.coastaleng.2023.104324" aria-label="Open article in Coastal Engineering"><img src="https://secure-ecsd.elsevier.com/covers/80/Tango2/largest/03783839.jpg" alt="Coastal Engineering journal cover" title="Coastal Engineering · Representative journal cover" width="90" height="120" referrerpolicy="no-referrer" /></a>
           <div>
             <div class="pub-title">Experimental study of collar protection for local scour reduction around offshore wind turbine monopile foundations</div>
-            <div class="pub-meta">Tang, Z., Melville, B. W., Shamseldin, A. Y., Guan, D., Singhal, N. and Yao, Z. Coastal Engineering, 183, 104324. Journal Top Cited Paper.</div>
-            <div class="pub-links"><a class="small-link" href="https://doi.org/10.1016/j.coastaleng.2023.104324">DOI</a><span class="small-link">Collar protection</span><span class="small-link">Top cited paper</span></div>
+            <div class="pub-meta">Tang, Z., Melville, B. W., Shamseldin, A. Y., Guan, D., Singhal, N. and Yao, Z. Coastal Engineering, 183, 104324. Highly Cited Paper.</div>
+            <div class="pub-links"><a class="small-link" href="https://doi.org/10.1016/j.coastaleng.2023.104324">DOI</a><span class="small-link">Collar protection</span><span class="small-link">Highly Cited Paper</span></div>
           </div>
         </article>
 
         <article class="publication">
-          <div class="year">2023</div>
+          <a class="journal-cover" href="https://doi.org/10.1016/j.coastaleng.2023.104392" aria-label="Open article in Coastal Engineering"><img src="https://secure-ecsd.elsevier.com/covers/80/Tango2/largest/03783839.jpg" alt="Coastal Engineering journal cover" title="Coastal Engineering · Representative journal cover" width="90" height="120" referrerpolicy="no-referrer" /></a>
           <div>
             <div class="pub-title">Performance of riprap armouring at vibrating offshore wind turbine monopile foundations</div>
             <div class="pub-meta">Tang, Z., Melville, B. W., Shamseldin, A. Y., Guan, D. and Singhal, N. Coastal Engineering, 186, 104392.</div>
             <div class="pub-links"><a class="small-link" href="https://doi.org/10.1016/j.coastaleng.2023.104392">DOI</a><span class="small-link">Riprap armour</span><span class="small-link">Vibration</span></div>
           </div>
         </article>
+      </div>
 
+      <h3 class="pub-year" id="publications-2022">2022</h3>
+      <div class="publication-list" role="group" aria-labelledby="publications-2022">
         <article class="publication">
-          <div class="year">2022</div>
+          <a class="journal-cover" href="https://doi.org/10.1061/(ASCE)HY.1943-7900.0002005" aria-label="Open article in Journal of Hydraulic Engineering"><img src="https://www.asce.org/-/media/asce-images-and-files/communities/institutes-and-technical-groups/environmental-and-water-resources/images/journal-hydraulic-engineering.jpg?cx=0&amp;cy=0&amp;cw=408&amp;ch=556&amp;hash=B83B41416582D367CAED70DC257DAC41" alt="Journal of Hydraulic Engineering journal cover" title="Journal of Hydraulic Engineering · Representative journal cover" width="90" height="120" referrerpolicy="no-referrer" /></a>
           <div>
             <div class="pub-title">Hydrodynamic uplift forces on submerged bridge decks during bedform migration</div>
             <div class="pub-meta">Tang, Z., Yang, Y., Melville, B. W., Whittaker, C. N., Shamseldin, A. Y. and Guan, D. Journal of Hydraulic Engineering, 148(9), 06022010.</div>
@@ -742,7 +793,7 @@
         </article>
 
         <article class="publication">
-          <div class="year">2022</div>
+          <a class="journal-cover" href="https://doi.org/10.1016/j.wse.2021.12.010" aria-label="Open article in Water Science and Engineering"><img src="https://ars.els-cdn.com/content/image/X16742370.jpg" alt="Water Science and Engineering journal cover" title="Water Science and Engineering · Representative journal cover" width="90" height="120" referrerpolicy="no-referrer" /></a>
           <div>
             <div class="pub-title">Countermeasures for local scour at offshore wind turbine monopile foundations: A review</div>
             <div class="pub-meta">Tang, Z., Melville, B. W., Singhal, N., Shamseldin, A. Y., Zheng, J. H., Guan, D. and Cheng, L. Water Science and Engineering, 15(1), 15 to 28.</div>
@@ -762,7 +813,7 @@
       <div class="award-grid">
         <div class="award">
           <div class="award-year">2025</div>
-          <p>Coastal Engineering Top Cited Paper Award.</p>
+          <p>Coastal Engineering Highly Cited Paper</p>
         </div>
         <div class="award">
           <div class="award-year">2025</div>
@@ -782,8 +833,7 @@
     <section id="profile">
       <div class="section-head">
         <div>
-          <h2>Academic profile</h2>
-          <p>Education, appointment, supervision and professional service.</p>
+          <h2>Appointments and Education</h2>
         </div>
       </div>
 
@@ -803,12 +853,18 @@
         <div class="time">Sep 2012 to Aug 2016</div>
         <div><strong>Bachelor of Engineering, Harbin Engineering University</strong><br />Coastal and Hydraulic Engineering.</div>
       </div>
-      <div class="timeline">
-        <div class="time">Teaching and supervision</div>
-        <div>Graduate teaching assistant for hydraulic engineering and water resources engineering; co supervisor of undergraduate and postgraduate research projects.</div>
+    </section>
+
+    <section id="teaching-service">
+      <div class="section-head">
+        <h2>Teaching and Service</h2>
       </div>
       <div class="timeline">
-        <div class="time">Service</div>
+        <div class="time">Teaching and supervision</div>
+        <div>Graduate teaching assistant in hydraulic engineering and water resources engineering. Co-supervisor of undergraduate and postgraduate research projects.</div>
+      </div>
+      <div class="timeline">
+        <div class="time">Professional service</div>
         <div>Young Editorial Board Member of Advances in Bridge Engineering and peer reviewer for leading journals and international conferences.</div>
       </div>
     </section>
@@ -821,17 +877,13 @@
         </div>
       </div>
       <div class="contact-grid">
-        <div class="contact-card">
+        <div>
           <div class="contact-line"><span>Email</span><a href="mailto:z.tang@nus.edu.sg">z.tang@nus.edu.sg</a></div>
           <div class="contact-line"><span>Alternative</span><a href="mailto:ztan692@aucklanduni.ac.nz">ztan692@aucklanduni.ac.nz</a></div>
+        </div>
+        <div>
           <div class="contact-line"><span>Affiliation</span><span>National University of Singapore</span></div>
           <div class="contact-line"><span>Address</span><span>Engineering Drive 2, Singapore 117578</span></div>
-        </div>
-        <div class="contact-card">
-          <div class="contact-line"><span>Google Scholar</span><a href="https://scholar.google.com/citations?user=mx97udIAAAAJ&hl=en">Zihao Tang profile</a></div>
-          <div class="contact-line"><span>ORCID</span><a href="https://orcid.org/0000-0001-5066-6095">0000 0001 5066 6095</a></div>
-          <div class="contact-line"><span>GitHub</span><a href="https://github.com/TANG3680">TANG3680</a></div>
-          <div class="contact-line"><span>Research</span><span>Coastal and Hydraulic Engineering; Scour; Sediment Transport; CFD and AI.</span></div>
         </div>
       </div>
     </section>
