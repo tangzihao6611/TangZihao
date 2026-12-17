@@ -230,7 +230,7 @@
       background: rgb(255 255 255 / 33%); border-radius: 6px; overflow: hidden;
     }
     :root[data-theme="dark"] .school-mark {background: rgb(255 255 255 / 82%)}
-    .school-mark > img, .heu-crest, .heu-name {mix-blend-mode: multiply}
+    .school-mark > img {mix-blend-mode: multiply}
     .school-mark img {width: 100%; height: 100%; object-fit: contain; display: block}
     .school-mark.nus img {width: 82%; height: auto}
     .school-mark.uoa img {width: 96%; height: auto}
@@ -243,7 +243,7 @@
     .heu-crest, .heu-name {position: relative; overflow: hidden; display: block}
     .heu-crest {width: 29%; aspect-ratio: 1}
     .heu-name {width: 96%; aspect-ratio: 404 / 110}
-    .school-mark.heu img {position: absolute; top: 50%; transform: translateY(-50%); height: auto; max-width: none}
+    .school-mark.heu img {filter: url(#heu-paper); position: absolute; top: 50%; transform: translateY(-50%); height: auto; max-width: none}
     .heu-crest img {width: 476.19%; left: -19.84%}
     .heu-name img {width: 148.515%; left: -43.317%}
     .affiliation h3 {font-size: 1.04em; line-height: 1.36; margin-bottom: 3px}
@@ -266,6 +266,17 @@
   </script>
 </head>
 <body id="home">
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- The HEU artwork is blue on white. Fade the paper while keeping the blue ink opaque. -->
+      <filter id="heu-paper" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="1 0 0 0 0
+                                             0 1 0 0 0
+                                             0 0 1 0 0
+                                            -3 0 0 2.94 0"/>
+      </filter>
+    </defs>
+  </svg>
   <header class="masthead">
     <div class="shell">
       <a class="brand" href="#home" aria-current="location">Home</a>
