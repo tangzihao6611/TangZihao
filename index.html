@@ -227,7 +227,7 @@
       width: 100%;
       aspect-ratio: 2.8;
       display: grid;
-      place-items: center;
+      place-items: center start;
       grid-template: minmax(0, 1fr) / minmax(0, 1fr);
       background: rgb(255 255 255 / 33%);
       border-radius: 6px;
@@ -240,11 +240,11 @@
       object-fit: contain;
       mix-blend-mode: multiply;
     }
-    /* Equalise the visible crest heights, allowing for each artwork's own margins. */
-    .school-mark.nus img {width: 42%}
-    .school-mark.uoa img {width: 53%}
-    .school-mark.hhu img {width: 64%}
-    .school-mark.heu img {width: 98%}
+    /* Align the visible left edges and heights, accounting for whitespace in each file. */
+    .school-mark.nus img {width: 42%; margin-left: 5.6%}
+    .school-mark.uoa img {width: 53%; margin-left: 3.8%}
+    .school-mark.hhu img {width: 64%; margin-left: 5.5%}
+    .school-mark.heu img {width: 98%; margin-left: 1.2%}
     .affiliation h3 {font-size: 1.04em; line-height: 1.36; margin-bottom: 3px}
     .affiliation .time {display: block; margin-bottom: 4px; font-size: .86em}
     .affiliation p {margin: 0; color: var(--muted); font-size: .92em}
