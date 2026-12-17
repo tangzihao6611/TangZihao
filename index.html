@@ -52,7 +52,7 @@
     .masthead a, .person a {color: inherit; text-decoration: none}
     .brand, nav a {position: relative; display: inline-block; padding: 10px 0; white-space: nowrap}
     .brand {font-weight: 700; justify-self: start}
-    nav {display: flex; align-items: center; gap: clamp(20px, 2.45vw, 42px)}
+    nav {display: flex; align-items: center; gap: clamp(19px, 1.95vw, 34px)}
     .masthead a::after {
       content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px;
       transform: scaleX(0); transform-origin: left; background: currentColor; transition: transform .15s;
@@ -167,6 +167,84 @@
       .stats {gap: 4px 16px}
     }
     @media(prefers-reduced-motion:reduce) {.masthead a::after {transition: none}}
+    /* Keep the painting independent of the text, covers and portrait. */
+    :root {
+      --ink: #263b45;
+      --muted: #425763;
+      --line: rgb(35 73 86 / 18%);
+      --accent: #095f67;
+      --sea-opacity: .53;
+      --masthead-paper: rgb(251 253 254 / 91%);
+      --sea-mask: linear-gradient(90deg, #000 0%, rgb(0 0 0 / 42%) 8%, rgb(0 0 0 / 27%) 26%, rgb(0 0 0 / 27%) 78%, rgb(0 0 0 / 65%) 89%, #000 100%);
+    }
+    :root[data-theme="dark"] {
+      --paper: #0c1922;
+      --ink: #eef5f8;
+      --muted: #cedee6;
+      --line: rgb(210 232 243 / 22%);
+      --accent: #8fe6df;
+      --sea-opacity: .36;
+      --masthead-paper: rgb(12 25 34 / 92%);
+    }
+    body {isolation: isolate}
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: url("./monet-sea.svg") center 27% / cover no-repeat;
+      opacity: var(--sea-opacity);
+      -webkit-mask-image: var(--sea-mask);
+      mask-image: var(--sea-mask);
+    }
+    .masthead {background: var(--masthead-paper)}
+    @media (max-width: 1200px) {
+      :root {
+        --sea-mask: linear-gradient(90deg, rgb(0 0 0 / 55%), rgb(0 0 0 / 34%) 8%, rgb(0 0 0 / 27%) 30%, rgb(0 0 0 / 27%) 91%, rgb(0 0 0 / 55%));
+      }
+    }
+    @media (max-width: 968px) {
+      :root {
+        --sea-mask: linear-gradient(180deg, rgb(0 0 0 / 60%), rgb(0 0 0 / 27%) 32%, rgb(0 0 0 / 27%) 80%, rgb(0 0 0 / 44%));
+      }
+      body::before {background-position: 52% center}
+    }
+    @media print, (forced-colors: active) {
+      body::before {display: none}
+    }
+    .affiliation {
+      display: grid;
+      grid-template-columns: 136px minmax(0, 1fr);
+      align-items: center;
+      gap: 24px;
+      padding: 20px 0;
+      font-size: .92em;
+    }
+    .affiliation + .affiliation {border-top: 1px solid var(--line)}
+    .school-mark {
+      width: 100%; aspect-ratio: 16 / 9; display: grid; place-items: center;
+      background: #fff; border-radius: 6px; overflow: hidden;
+    }
+    .school-mark img {width: 100%; height: 100%; object-fit: contain; display: block}
+    .school-mark.nus img {width: 82%; height: auto}
+    .school-mark.seal {width: 76px; aspect-ratio: 1; justify-self: center; border-radius: 50%}
+    .school-mark.seal img {width: 90%; height: 90%}
+    .affiliation h3 {font-size: 1.04em; line-height: 1.36; margin-bottom: 3px}
+    .affiliation .time {display: block; margin-bottom: 4px; font-size: .86em}
+    .affiliation p {margin: 0; color: var(--muted); font-size: .92em}
+    .roles {list-style: none; padding: 0; margin: 0}
+    .roles li + li {margin-top: .55em}
+    @media (min-width: 969px) and (max-width: 1160px) {
+      nav {font-size: 16px; gap: 16px}
+      .theme {margin-left: 12px}
+    }
+    @media (max-width: 580px) {
+      .affiliation {grid-template-columns: 94px minmax(0, 1fr); gap: 13px; align-items: start}
+      .school-mark {margin-top: 5px}
+      .school-mark.seal {width: 58px}
+      .affiliation .time {font-size: .82em}
+    }
   </style>
   <script>
     try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
@@ -180,8 +258,9 @@
       <nav id="nav" aria-label="Main">
         <a href="#publications">Publications</a>
         <a href="#awards">Awards</a>
-        <a href="#profile">Background</a>
-        <a href="#teaching-service">Teaching and Service</a>
+        <a href="#appointments">Appointments</a>
+        <a href="#education">Education</a>
+        <a href="#teaching-service">Teaching &amp; Service</a>
         <a href="#contact">Contact</a>
       </nav>
       <button class="theme" type="button" aria-label="Dark mode" title="Toggle light and dark mode"><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><circle cx="12" cy="12" r="5.5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></g></svg><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 15.4A9 9 0 0 1 8.6 3.4a9.9 9.9 0 1 0 12 12Z"/></svg></button>
@@ -352,28 +431,55 @@
       </div>
     </section>
 
-    <section id="profile">
-      <div class="section-head">
+    <section id="appointments">
+      <h2 id="profile">Appointments</h2>
+      <div class="affiliation">
+        <div class="school-mark nus">
+          <img src="https://nus.edu.sg/images/default-source/base/logo.png" alt="National University of Singapore logo" decoding="async" referrerpolicy="no-referrer">
+        </div>
         <div>
-          <h2>Appointments and Education</h2>
+          <span class="time">Jul 2024 to present</span>
+          <h3>Research Fellow</h3>
+          <div>National University of Singapore</div>
+          <p>CFD modelling of coastal erosion and sediment transport.</p>
         </div>
       </div>
+    </section>
 
-      <div class="timeline">
-        <div class="time">Jul 2024 to present</div>
-        <div><strong>Research Fellow, National University of Singapore</strong><br />CFD modelling of coastal erosion and sediment transport.</div>
+    <section id="education">
+      <h2>Education</h2>
+      <div class="affiliation">
+        <div class="school-mark uoa">
+          <img src="https://www.auckland.ac.nz/content/auckland/en/news/2025/04/15/refreshed-university-logo-unifies-brand/jcr:content/leftpar/imagecomponent/image.img.1024.medium.jpg/1744667894355.jpg" alt="The University of Auckland logo" decoding="async" referrerpolicy="no-referrer">
+        </div>
+        <div>
+          <span class="time">Oct 2019 to Feb 2024</span>
+          <h3>PhD in Civil Engineering</h3>
+          <div>The University of Auckland</div>
+          <p>Scour countermeasures for offshore wind turbine monopile foundations.</p>
+        </div>
       </div>
-      <div class="timeline">
-        <div class="time">Oct 2019 to Feb 2024</div>
-        <div><strong>PhD in Civil Engineering, The University of Auckland</strong><br />Scour countermeasures for offshore wind turbine monopile foundations.</div>
+      <div class="affiliation">
+        <div class="school-mark seal">
+          <img src="https://www.hhu.edu.cn/_upload/article/images/e8/4b/5295425f4bcab1b723997946bb9b/f2c8413c-4079-43b4-858c-66e4128371f2.png" alt="Hohai University logo" decoding="async" referrerpolicy="no-referrer">
+        </div>
+        <div>
+          <span class="time">Sep 2016 to Aug 2019</span>
+          <h3>Master of Engineering</h3>
+          <div>Hohai University</div>
+          <p>Coastal and Hydraulic Engineering.</p>
+        </div>
       </div>
-      <div class="timeline">
-        <div class="time">Sep 2016 to Aug 2019</div>
-        <div><strong>Master of Engineering, Hohai University</strong><br />Coastal and Hydraulic Engineering.</div>
-      </div>
-      <div class="timeline">
-        <div class="time">Sep 2012 to Aug 2016</div>
-        <div><strong>Bachelor of Engineering, Harbin Engineering University</strong><br />Coastal and Hydraulic Engineering.</div>
+      <div class="affiliation">
+        <div class="school-mark seal">
+          <img src="https://dwxcb.hrbeu.edu.cn/_upload/article/images/33/2e/5c91d223442590b9e8f154801cb6/47cecd6e-44ec-41fd-85cc-684139fa0a1c.jpg" alt="Harbin Engineering University logo" decoding="async" referrerpolicy="no-referrer">
+        </div>
+        <div>
+          <span class="time">Sep 2012 to Aug 2016</span>
+          <h3>Bachelor of Engineering</h3>
+          <div>Harbin Engineering University</div>
+          <p>Coastal and Hydraulic Engineering.</p>
+        </div>
       </div>
     </section>
 
@@ -382,12 +488,19 @@
         <h2>Teaching and Service</h2>
       </div>
       <div class="timeline">
-        <div class="time">Teaching and supervision</div>
-        <div>Graduate teaching assistant in hydraulic engineering and water resources engineering. Co-supervisor of undergraduate and postgraduate research projects.</div>
+        <div class="time">Teaching and Supervision</div>
+        <ul class="roles">
+          <li>Graduate teaching assistant in hydraulic engineering and water resources engineering.</li>
+          <li>Co-supervisor of undergraduate and postgraduate research projects.</li>
+        </ul>
       </div>
       <div class="timeline">
-        <div class="time">Professional service</div>
-        <div>Young Editorial Board Member of Advances in Bridge Engineering and peer reviewer for leading journals and international conferences.</div>
+        <div class="time">Professional Service</div>
+        <ul class="roles">
+          <li>Young Editorial Board Member, <em>Advances in Bridge Engineering</em></li>
+          <li>Young Editorial Board Member, <span lang="zh-Hans">《海洋工程》</span> (Chinese edition)</li>
+          <li>Peer reviewer for leading journals and international conferences.</li>
+        </ul>
       </div>
     </section>
 
@@ -446,7 +559,11 @@
         targets.forEach((target, i) => {
           if (target.getBoundingClientRect().top <= threshold) active = i;
         });
-        if (innerHeight + scrollY >= root.scrollHeight - 3) active = items.length - 1;
+        if (innerHeight + scrollY >= root.scrollHeight - 3) {
+          const named = items.findIndex(a => a.hash === location.hash);
+          active = named > 0 && targets[named].getBoundingClientRect().top >= threshold - 50
+            ? named : items.length - 1;
+        }
         if (current === active) return;
         if (current !== undefined) items[current].removeAttribute('aria-current');
         items[0].removeAttribute('aria-current');
@@ -456,6 +573,7 @@
       window.addEventListener('scroll', trackSection, {passive:true});
       window.addEventListener('resize', trackSection);
       window.addEventListener('load', trackSection);
+      window.addEventListener('hashchange', trackSection);
       trackSection();
     })();
   </script>
