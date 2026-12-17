@@ -216,7 +216,7 @@
     .art-credit {display: block; margin-top: 3px; font-size: max(12px, .84em)}
     .affiliation {
       display: grid;
-      grid-template-columns: 136px minmax(0, 1fr);
+      grid-template-columns: clamp(204px, 29%, 272px) minmax(0, 1fr);
       align-items: center;
       gap: 24px;
       padding: 20px 0;
@@ -224,15 +224,27 @@
     }
     .affiliation + .affiliation {border-top: 1px solid var(--line)}
     .school-mark {
-      width: 100%; aspect-ratio: 16 / 9; display: grid; place-items: center;
+      width: 100%;
+      aspect-ratio: 2.8;
+      display: grid;
+      place-items: center;
       grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-      background: #fff; border-radius: 6px; overflow: hidden;
+      background: rgb(255 255 255 / 33%);
+      border-radius: 6px;
     }
-    .school-mark img {width: 100%; height: 100%; object-fit: contain; display: block}
-    .school-mark.nus img {width: 82%; height: auto}
-    .school-mark.uoa img {width: 96%; height: auto}
-    .school-mark.hhu img {width: 92%; height: auto}
-    .school-mark.heu img {width: 100%; height: auto}
+    :root[data-theme="dark"] .school-mark {background: rgb(255 255 255 / 82%)}
+    .school-mark img {
+      display: block;
+      height: auto;
+      max-height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+    /* Equalise the visible crest heights, allowing for each artwork's own margins. */
+    .school-mark.nus img {width: 42%}
+    .school-mark.uoa img {width: 53%}
+    .school-mark.hhu img {width: 64%}
+    .school-mark.heu img {width: 98%}
     .affiliation h3 {font-size: 1.04em; line-height: 1.36; margin-bottom: 3px}
     .affiliation .time {display: block; margin-bottom: 4px; font-size: .86em}
     .affiliation p {margin: 0; color: var(--muted); font-size: .92em}
@@ -243,8 +255,8 @@
       .theme {margin-left: 12px}
     }
     @media (max-width: 580px) {
-      .affiliation {grid-template-columns: 94px minmax(0, 1fr); gap: 13px; align-items: start}
-      .school-mark {margin-top: 5px}
+      .affiliation {grid-template-columns: minmax(0, 1fr); gap: 12px}
+      .school-mark {width: min(224px, 100%)}
       .affiliation .time {font-size: .82em}
     }
   </style>
@@ -501,7 +513,7 @@
           <li>Young Editorial Board Member, <em>Advances in Bridge Engineering</em></li>
           <li>Young Editorial Board Member, <span lang="zh-Hans">《海洋工程》</span> (Chinese edition)</li>
           <li>Local Organising Committee Member, Asia Tsunami Workshop 2026</li>
-          <li>Peer reviewer for leading journals and international conferences.</li>
+          <li>Peer Reviewer for leading journals (e.g., Coastal Engineering, Ocean Engineering) and international conferences (e.g., IAHR World Congress).</li>
         </ul>
       </div>
     </section>
