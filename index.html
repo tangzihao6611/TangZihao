@@ -67,7 +67,16 @@
     .icon {width: 1.05em; height: 1.05em; flex: none; fill: currentColor; vertical-align: middle}
     .theme .moon, [data-theme=dark] .theme .sun, .menu {display: none}
     [data-theme=dark] .theme .moon {display: block}
-    .layout {align-items: start; margin-top: clamp(30px, 2.65vw, 48px)}
+    .layout {
+      --intro-gap: clamp(30px, 2.65vw, 48px);
+      align-items: start; margin-top: var(--intro-gap);
+    }
+    /* Keep the first appointment below the fold without clipping longer introductions. */
+    #about {
+      --intro-offset: calc(var(--bar) + var(--intro-gap) + var(--stacked-profile, 0px));
+      min-height: calc(100vh - var(--intro-offset));
+      min-height: calc(100dvh - var(--intro-offset));
+    }
     .person {
       position: sticky; top: calc(var(--bar) + 30px); padding-right: 32px;
       font-size: clamp(14px, .96vw, 16px);
@@ -161,7 +170,11 @@
         gap: 2px; flex-direction: column; align-items: flex-start;
       }
       nav.open {display: flex}
-      .layout {display: block; margin-top: 24px; max-width: 740px}
+      .layout {
+        --intro-gap: 24px;
+        --stacked-profile: 160px;
+        display: block; max-width: 740px;
+      }
       .person {position: static; display: grid; padding: 0 0 22px; max-height: none; overflow: visible;
         grid-template-columns: 104px 1fr; gap: 14px 18px; align-items: center;
         border-bottom: 1px solid var(--line); margin-bottom: 24px}
