@@ -100,10 +100,36 @@
     h1,main h2 {font-size: 1.6em; letter-spacing: -.025em}
     h1 {text-wrap: balance}
     main p {margin: 1em 0 0}
+    .research-overview {
+      display: grid; grid-template-columns: max(20em, 43%) minmax(0, 1fr);
+      gap: 1.2em; align-items: center; margin-top: 1.1em;
+    }
     .research-keywords {
       display: grid; grid-template-columns: minmax(0, 1fr);
-      width: calc(160px + 23.4em); max-width: 100%;
-      gap: 8px; margin-top: 1.2em; font-size: .92em;
+      gap: 8px; font-size: .92em;
+    }
+    .research-figure {
+      display: block; width: 100%; padding: 0; border-radius: 7px;
+      cursor: zoom-in; box-shadow: 0 0 0 1px var(--line);
+    }
+    .research-figure img, #research-view img {
+      display: block; width: 100%; height: auto; border-radius: inherit;
+    }
+    #research-view {
+      width: min(96vw, 180dvh, 1774px); max-width: none; max-height: 92dvh;
+      border: 0; padding: 0; background: transparent; border-radius: 8px;
+    }
+    #research-view::backdrop {background: rgb(4 18 27 / 84%)}
+    body:has(#research-view[open]) {overflow: hidden}
+    .research-close {
+      position: fixed; top: 12px; right: 12px; z-index: 1;
+      border-radius: 50%; width: 44px; height: 44px;
+      background: #112c3c; color: white; font-size: 28px; line-height: 1;
+    }
+    .research-close:hover {background: #24526a; color: white}
+    @media (max-width: 720px) {
+      .research-overview {grid-template-columns: minmax(0, 1fr); gap: .9em}
+      #research-view img {width: 1150px; max-width: none}
     }
     .research-keywords span {
       display: flex; align-items: center; padding: .55em .85em;
@@ -408,13 +434,22 @@
         <h1>Engineering for Climate-Resilient Water Infrastructure</h1>
         <p>I am a Research Fellow at the National University of Singapore (NUS), specialising in coastal and hydraulic engineering. My research focuses on the interactions between turbulent flows, sediment transport and hydraulic structures, with particular emphasis on the implications of local scour and morphological changes for the stability and resilience of bridges, offshore wind turbines and coastal infrastructure.</p>
         <p>My doctoral research at the University of Auckland focused on the development and evaluation of scour countermeasures for offshore wind turbine monopile foundations. At NUS, my current research investigates the hydrodynamic and morphodynamic processes governing coastal erosion and sediment transport. By integrating laboratory experiments, computational fluid dynamics (CFD) simulations using OpenFOAM and machine learning, I aim to advance the fundamental understanding of flow–sediment–structure interactions and contribute to the development of climate-resilient water infrastructure.</p>
-        <div class="research-keywords">
-          <strong>Research Keywords</strong>
-          <span>Ocean Renewable Energy Infrastructure</span>
-          <span>Scour and Scour Protection</span>
-          <span>Coastal Erosion and Sediment Transport</span>
-          <span>CFD and Machine Learning</span>
+        <div class="research-overview">
+          <div class="research-keywords">
+            <strong>Research Keywords</strong>
+            <span>Ocean Renewable Energy Infrastructure</span>
+            <span>Scour and Scour Protection</span>
+            <span>Coastal Erosion and Sediment Transport</span>
+            <span>CFD and Machine Learning</span>
+          </div>
+          <button type="button" class="research-figure" aria-label="Enlarge research illustration" aria-haspopup="dialog" aria-controls="research-view">
+            <img src="./research-overview.svg" width="1774" height="887" alt="Offshore wind, monopile scour protection, coastal erosion and sediment transport modelling">
+          </button>
         </div>
+        <dialog id="research-view" aria-label="Research illustration">
+          <button type="button" class="research-close" aria-label="Close illustration">×</button>
+          <img src="./research-overview.svg" width="1774" height="887" alt="Offshore wind monopile with MICP-treated sand, riprap failure under vibration, shoreline erosion, and suspended sediment transport using the stress–ω model.">
+        </dialog>
       </section>
 
     <section id="appointments">
@@ -578,6 +613,14 @@
   </footer>
   <script>
     (() => {
+      const researchView = document.getElementById('research-view');
+      document.querySelector('.research-figure').addEventListener('click', () => {
+        researchView.showModal();
+        researchView.scrollTo(0, 0);
+      });
+      researchView.addEventListener('click', event => {
+        if (event.target === researchView || event.target.closest('.research-close')) researchView.close();
+      });
       const theme = document.querySelector('.theme');
       const root = document.documentElement;
       let timer;
