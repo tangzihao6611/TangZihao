@@ -112,6 +112,7 @@
       display: block; width: 100%; padding: 0; border-radius: 7px;
       cursor: zoom-in; box-shadow: 0 0 0 1px var(--line);
     }
+    :root[data-theme="dark"] .research-figure img {filter: brightness(.82)}
     .research-figure img, #research-view img {
       display: block; width: 100%; height: auto; border-radius: inherit;
     }
@@ -443,12 +444,12 @@
             <span>CFD and Machine Learning</span>
           </div>
           <button type="button" class="research-figure" aria-label="Enlarge research illustration" aria-haspopup="dialog" aria-controls="research-view">
-            <img src="./research-overview.svg" width="1774" height="887" alt="Offshore wind, monopile scour protection, coastal erosion and sediment transport modelling">
+            <img src="./research-overview.svg?v=watercolor-1" width="1774" height="887" alt="Offshore wind, monopile scour protection, coastal erosion and sediment transport modelling">
           </button>
         </div>
         <dialog id="research-view" aria-label="Research illustration">
           <button type="button" class="research-close" aria-label="Close illustration">×</button>
-          <img src="./research-overview.svg" width="1774" height="887" alt="Offshore wind monopile with MICP-treated sand, riprap failure under vibration, shoreline erosion, and suspended sediment transport using the stress–ω model.">
+          <img src="./research-overview.svg?v=watercolor-1" width="1774" height="887" alt="Offshore wind monopile with MICP-treated sand, riprap failure under vibration, shoreline erosion, and suspended sediment transport using the stress–ω model.">
         </dialog>
       </section>
 
