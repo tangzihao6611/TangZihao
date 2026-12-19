@@ -23,7 +23,6 @@ jobs:
           python3 - <<'PY'
           import base64, html, json, os, re
           from datetime import datetime
-          from urllib.error import HTTPError
           from urllib.request import Request, urlopen
           from zoneinfo import ZoneInfo
 
@@ -72,37 +71,31 @@ jobs:
               data = dict(user="mx97udIAAAAJ", citations=c, h=h, i10=i, checked=now, annual=read_annual(page))
               return data
 
-          try:
-              data = fetch_metrics()
-          except (OSError, ValueError, KeyError) as error:
-              print(f"::warning::Scholar unavailable ({error}). Retaining the last verified snapshot.")
-              data = None
-
           url = "https://api.github.com/repos/" + os.environ["GITHUB_REPOSITORY"] + "/contents/scholar.json"
           auth = {"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json"}
           payload = {"branch": "main"}
+          with urlopen(Request(url + "?ref=main", headers=auth), timeout=20) as response:
+              previous = json.load(response)
+          old = json.loads(base64.b64decode(previous["content"]))
+          today = datetime.now(ZoneInfo("Asia/Singapore")).date().isoformat()
+          if old["checked"] == today and old.get("annual") and os.environ["GITHUB_EVENT_NAME"] != "workflow_dispatch":
+              print("Already verified in Singapore today:", today)
+              raise SystemExit(0)
           try:
-              with urlopen(Request(url + "?ref=main", headers=auth), timeout=20) as response:
-                  previous = json.load(response)
-          except HTTPError as error:
-              if error.code != 404:
-                  raise
-              if data is None:
-                  raise SystemExit(0)
-          else:
-              if data is None:
-                  raise SystemExit(0)
-              old = json.loads(base64.b64decode(previous["content"]))
-              if old["checked"] > data["checked"]:
-                  raise ValueError("Unexpected date regression")
-              history = old.get("annual", {})
-              if history and max(data["annual"]) < max(history):
-                  raise ValueError("Annual chart is out of date")
-              data["annual"] = {**history, **data["annual"]}
-              if old == data:
-                  print("Already current")
-                  raise SystemExit(0)
-              payload["sha"] = previous["sha"]
+              data = fetch_metrics()
+          except (OSError, ValueError, KeyError) as error:
+              print(f"::error::Scholar verification failed ({error}). Retained the snapshot from {old['checked']}.")
+              raise SystemExit(1)
+          if old["checked"] > data["checked"]:
+              raise ValueError("Unexpected date regression")
+          history = old.get("annual", {})
+          if history and max(data["annual"]) < max(history):
+              raise ValueError("Annual chart is out of date")
+          data["annual"] = {**history, **data["annual"]}
+          if old == data:
+              print("Already current")
+              raise SystemExit(0)
+          payload["sha"] = previous["sha"]
           print(data, flush=True)
           payload["message"] = "Save verified Scholar metrics for " + data["checked"]
           raw = json.dumps(data, indent=2) + "\n"
