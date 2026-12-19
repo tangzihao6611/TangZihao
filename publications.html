@@ -279,6 +279,7 @@
       body::before {display: none}
     }
     footer .shell {display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 24px}
+    [data-visitors] {white-space: nowrap; font-variant-numeric: tabular-nums}
     .art-credit {margin-left: auto; text-align: right; font-size: max(12px, .84em)}
     .affiliation {
       display: grid;
@@ -421,11 +422,11 @@
           <div class="scholar-summary">
             <h1>Publications</h1>
             <div class="stats">
-              <span><strong data-scholar="citations">314</strong> citations</span>
+              <span><strong data-scholar="citations">315</strong> citations</span>
               <span>h-index <strong data-scholar="h">9</strong></span>
               <span>i10-index <strong data-scholar="i10">9</strong></span>
             </div>
-            <p class="metrics-date"><a href="https://scholar.google.com/citations?user=mx97udIAAAAJ&amp;hl=en">Google Scholar</a> · Last checked <time data-checked datetime="2026-12-17">17 Dec 2026</time></p>
+            <p class="metrics-date"><a href="https://scholar.google.com/citations?user=mx97udIAAAAJ&amp;hl=en">Google Scholar</a> · Last checked <time data-checked datetime="2026-12-19">19 Dec 2026</time></p>
           </div>
           <figure class="annual-chart">
             <figcaption>Citations by year</figcaption>
@@ -626,9 +627,51 @@
   <footer>
     <div class="shell">
       <span>© 2026 Zihao Tang. Built with GitHub Pages.</span>
+      <span data-visitors hidden title="Estimated unique browsers across this site since 19 Dec 2026">Visitors · <span></span></span>
       <small class="art-credit">Background artwork · <span class="day-art">Claude Monet, <cite>Stormy Sea</cite></span><span class="night-art">Vincent van Gogh, <cite>Seascape near Les Saintes-Maries-de-la-Mer</cite></span></small>
     </div>
   </footer>
+    <script>
+      (() => {
+        // Both pages share one aggregate. Only a counted flag and the last total stay locally.
+        const key = 'tz_home_ba73d9a456be426d';
+        const badge = document.querySelector('[data-visitors]');
+        const show = n => {
+          if (Number.isSafeInteger(n) && n > 0) {
+            badge.querySelector('span').textContent = n.toLocaleString('en-US');
+            badge.hidden = false;
+          }
+        };
+        const count = async () => {
+          let storage;
+          try {
+            storage = window.localStorage;
+            storage.setItem(key, storage.getItem(key) || '0');
+          } catch { storage = null; }
+          const previous = Number(storage?.getItem(key));
+          show(previous);
+          const method = !storage || previous > 0 ? 'get' : 'hit';
+          const result = await fetch('https://countapi.mileshilliard.com/api/v1/' + method + '/' + key, {
+            credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
+            signal: AbortSignal.timeout(8000)
+          });
+          if (!result.ok) return;
+          const data = await result.json();
+          const next = Number(data.value);
+          if (data.key !== key || !Number.isSafeInteger(next) || next <= 0) return;
+          storage?.setItem(key, String(next));
+          show(next);
+        };
+        const start = () => {
+          if (document.visibilityState !== 'visible') return;
+          document.removeEventListener('visibilitychange', start);
+          const request = navigator.locks ? navigator.locks.request(key, count) : count();
+          request.catch(() => {}); // Keep the last verified total if the service is down.
+        };
+        document.addEventListener('visibilitychange', start);
+        start();
+      })();
+    </script>
   <script>
     (() => {
       const theme = document.querySelector('.theme');
@@ -735,22 +778,26 @@
           return true;
         };
 
-        // Read the latest verified file even between GitHub Pages builds.
-        const refresh = async () => {
+        // Prefer the newest verified date across Pages and the repository.
+        let lastRequest = 0;
+        const refresh = () => {
+          if (Date.now() - lastRequest < 300000) return;
+          lastRequest = Date.now();
           for (const url of [
-            'https://raw.githubusercontent.com/tangzihao6611/TangZihao/main/scholar.json',
-            './scholar.json'
+            './scholar.json',
+            'https://raw.githubusercontent.com/tangzihao6611/TangZihao/main/scholar.json'
           ]) {
-            try {
-              const response = await fetch(url, { cache: 'no-cache', credentials: 'omit', signal: AbortSignal.timeout(8000) });
-              if (!response.ok) continue;
-              if (render(await response.json())) return;
-            } catch {
-              // Keep the dated snapshot if both sources are unavailable.
-            }
+            const options = { cache: 'no-store', credentials: 'omit' };
+            if (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) options.signal = AbortSignal.timeout(8000);
+            fetch(url, options).then(r => r.ok ? r.json() : null)
+              .then(data => { if (data) render(data); })
+              .catch(() => {}); // Keep the most recent valid snapshot on screen.
           }
         };
         refresh();
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+        window.addEventListener('pageshow', refresh);
+        setInterval(() => { if (!document.hidden) refresh(); }, 1800000);
       })();
     </script>
 </body>
