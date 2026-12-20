@@ -769,25 +769,34 @@
 
       function previewLetter(button) {
         if (letterView.open) return;
-        const rect = button.getBoundingClientRect();
         const header = document.querySelector('.masthead').offsetHeight;
         const ratio = Number(button.dataset.ratio);
         const gutter = 16;
         const topEdge = header + gutter;
         const bottomEdge = innerHeight - gutter;
-        const beside = rect.left >= 430;
-        const above = rect.top - topEdge > bottomEdge - rect.bottom;
-        const room = above ? rect.top - topEdge : bottomEdge - rect.bottom;
+        const rows = button.closest('.roles');
+        const buttons = [...rows.querySelectorAll('.letter-trigger')];
+        const bounds = buttons.map(item => item.getBoundingClientRect());
+        const rightEdge = document.documentElement.clientWidth - gutter;
+        const textEnd = Math.max(...bounds.map(box => box.right));
+        const sideRoom = rightEdge - textEnd - gutter;
+        const marginRoom = rightEdge - rows.getBoundingClientRect().right - gutter;
+        const beside = sideRoom >= Math.min(240, 300 * ratio);
+        const rowTop = Math.min(...bounds.map(box => box.top));
+        const rowBottom = Math.max(...bounds.map(box => box.bottom));
+        const above = rowTop - topEdge > bottomEdge - rowBottom;
+        const room = above ? rowTop - topEdge : bottomEdge - rowBottom;
         const maxHeight = beside ? bottomEdge - topEdge : room - gutter;
-        const maxWidth = (beside ? rect.left : document.documentElement.clientWidth) - 2 * gutter;
+        const maxWidth = beside
+          ? (marginRoom >= 300 ? marginRoom : sideRoom)
+          : rightEdge - gutter;
         if (maxHeight < 80 || maxWidth < 80) return;
-        const width = Math.min(580, maxWidth, ratio * Math.min(maxHeight, 610));
+        const width = Math.min(360, maxWidth, ratio * Math.min(maxHeight, 370));
         const height = width / ratio;
-        const left = beside ? rect.left - width - gutter :
-          Math.max(gutter, Math.min(rect.left, maxWidth + gutter - width));
+        const left = rightEdge - width;
         const top = beside
-          ? Math.max(topEdge, Math.min(rect.top + (rect.height - height) / 2, bottomEdge - height))
-          : above ? rect.top - height - gutter : rect.bottom + gutter;
+          ? Math.max(topEdge, Math.min((rowTop + rowBottom - height) / 2, bottomEdge - height))
+          : above ? rowTop - height - gutter : rowBottom + gutter;
         Object.assign(preview.style, {
           width: width + 'px', height: height + 'px', left: left + 'px', top: top + 'px'
         });
