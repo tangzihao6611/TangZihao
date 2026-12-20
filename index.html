@@ -140,7 +140,7 @@
       font-size: 1.76cqw; text-align: center; line-height: 1.08;
     }
     .research-art .micp {
-      left: .65%; top: 80.35%; width: 15.7%; font-size: 1.61cqw;
+      left: .5%; top: 80.35%; width: 17.4%; font-size: 1.61cqw;
       --soft: -.54cqw -.51cqw; --fade: .7cqw;
     }
     .research-art .failure {
@@ -399,6 +399,10 @@
     .mentors b {color: var(--ink); font-weight: 600; margin-right: .25em}
     .roles {list-style: none; padding: 0; margin: 0}
     .roles li + li {margin-top: .55em}
+    /* Keep long lines clear of the wider landscape appointment letter. */
+    @media (min-width: 1400px) and (max-width: 1950px) {
+      #teaching-service .roles li:not(:has(.letter-trigger)) {padding-right: 4.5vw}
+    }
     @media (min-width: 969px) and (max-width: 1160px) {
       nav {font-size: 16px; gap: 16px}
       .theme {margin-left: 12px}
@@ -524,7 +528,7 @@
               <img src="./research-overview.svg?v=watercolor-1" width="1774" height="887" alt="Offshore wind, monopile scour protection, coastal erosion and sediment transport modelling">
               <span class="key sky-label energy" aria-hidden="true">Ocean Renewable<br>Energy<br>Infrastructure</span>
               <span class="key sky-label coast" aria-hidden="true">Coastal Erosion and<br>Sediment Transport</span>
-              <span class="key micp" aria-hidden="true">MICP bio-cementation</span>
+              <span class="key micp" aria-hidden="true">MICP in Biogeotechnics</span>
               <span class="key failure" aria-hidden="true">Riprap failure induced<br>by monopile vibration</span>
               <span class="key scour" aria-hidden="true">Scour and Scour<br>Protection</span>
               <span class="key model" aria-hidden="true"><strong>Stress–ω model</strong><br>Reynolds stress tensor-based<br>suspended sediment transport equation</span>
@@ -536,10 +540,10 @@
         <dialog id="research-view" aria-label="Research illustration">
           <button type="button" class="research-close" aria-label="Close illustration">×</button>
           <span class="research-art">
-            <img src="./research-overview.svg?v=watercolor-1" width="1774" height="887" alt="Offshore wind monopile with MICP-treated sand, riprap failure under vibration, shoreline erosion, and suspended sediment transport using the stress–ω model.">
+            <img src="./research-overview.svg?v=watercolor-1" width="1774" height="887" alt="Offshore wind monopile with MICP-treated sand (MICP in biogeotechnics), riprap failure under vibration, shoreline erosion, and suspended sediment transport using the stress–ω model.">
             <span class="key sky-label energy" aria-hidden="true">Ocean Renewable<br>Energy<br>Infrastructure</span>
             <span class="key sky-label coast" aria-hidden="true">Coastal Erosion and<br>Sediment Transport</span>
-            <span class="key micp" aria-hidden="true">MICP bio-cementation</span>
+            <span class="key micp" aria-hidden="true">MICP in Biogeotechnics</span>
             <span class="key failure" aria-hidden="true">Riprap failure induced<br>by monopile vibration</span>
             <span class="key scour" aria-hidden="true">Scour and Scour<br>Protection</span>
             <span class="key model" aria-hidden="true"><strong>Stress–ω model</strong><br>Reynolds stress tensor-based<br>suspended sediment transport equation</span>
@@ -677,7 +681,7 @@
       <div class="timeline">
         <div class="time">Professional Service</div>
         <ul class="roles">
-          <li><button class="letter-trigger" type="button" aria-haspopup="dialog" aria-controls="letter-view" data-letter="appointment-bridge.svg" data-ratio="1.415929203539823">Young Editorial Board Member, <em>Advances in Bridge Engineering</em></button></li>
+          <li><button class="letter-trigger" type="button" aria-haspopup="dialog" aria-controls="letter-view" data-letter="appointment-bridge.svg" data-preview-width="420" data-ratio="1.415929203539823">Young Editorial Board Member, <em>Advances in Bridge Engineering</em></button></li>
           <li><button class="letter-trigger" type="button" aria-haspopup="dialog" aria-controls="letter-view" data-letter="appointment-ocean.svg" data-ratio="0.7075">Young Editorial Board Member, <span lang="zh-Hans">《海洋工程》</span> (Chinese edition)</button></li>
           <li>Local Organising Committee Member, Asia Tsunami Workshop 2026</li>
           <li>Peer Reviewer for leading journals (e.g., Coastal Engineering, Ocean Engineering) and international conferences (e.g., IAHR World Congress).</li>
@@ -787,11 +791,13 @@
         const above = rowTop - topEdge > bottomEdge - rowBottom;
         const room = above ? rowTop - topEdge : bottomEdge - rowBottom;
         const maxHeight = beside ? bottomEdge - topEdge : room - gutter;
+        const preferredWidth = Number(button.dataset.previewWidth) || 360;
+        const extraRoom = button.dataset.previewWidth ? Math.min(marginRoom * .22, innerWidth * .045) : 0;
         const maxWidth = beside
-          ? (marginRoom >= 200 ? marginRoom : sideRoom)
+          ? (marginRoom >= 200 ? Math.min(sideRoom, marginRoom + extraRoom) : sideRoom)
           : rightEdge - gutter;
         if (maxHeight < 80 || maxWidth < 80) return;
-        const width = Math.min(360, maxWidth, ratio * Math.min(maxHeight, 370));
+        const width = Math.min(preferredWidth, maxWidth, ratio * Math.min(maxHeight, 370));
         const height = width / ratio;
         const left = rightEdge - width;
         const top = beside
