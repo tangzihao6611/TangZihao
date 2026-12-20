@@ -413,6 +413,25 @@
     .publication-index {display: inline-flex; align-items: center; gap: .35em; color: inherit; text-decoration: none}
     .publication-index:hover {text-decoration: underline}
     .publication-index span {width: 0; height: 0; border-block: .25em solid transparent; border-left: .39em solid var(--accent)}
+    .letter-trigger {
+      display: inline; padding: 0; text-align: left; cursor: zoom-in;
+      text-decoration: underline dotted var(--accent) 1px; text-underline-offset: .22em;
+    }
+    .letter-trigger:is(:hover,:focus-visible) {color: var(--accent); text-decoration-style: solid}
+    .letter-preview {
+      position: fixed; z-index: 6; pointer-events: none;
+      border-radius: 6px; box-shadow: 0 8px 32px rgb(0 15 26 / 28%);
+      background: white; object-fit: contain;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .letter-preview:not([hidden]) {animation: reveal-letter .14s ease-out}
+      @keyframes reveal-letter {from {opacity: 0; transform: translateY(4px)}}
+    }
+    #letter-view {border: 0; padding: 0; background: transparent; max-width: none; max-height: none}
+    #letter-view::backdrop {background: rgb(4 18 27 / 84%)}
+    #letter-view img {display: block; max-width: 95vw; max-height: 90vh; max-height: 90dvh; cursor: zoom-out}
+    body:has(#letter-view[open]) {overflow: hidden}
+    @media print {.letter-trigger {text-decoration: none} .letter-preview, #letter-view {display: none}}
   </style>
   <script>
     // Keep existing links to individual publication years working.
@@ -658,8 +677,8 @@
       <div class="timeline">
         <div class="time">Professional Service</div>
         <ul class="roles">
-          <li>Young Editorial Board Member, <em>Advances in Bridge Engineering</em></li>
-          <li>Young Editorial Board Member, <span lang="zh-Hans">《海洋工程》</span> (Chinese edition)</li>
+          <li><button class="letter-trigger" type="button" aria-haspopup="dialog" aria-controls="letter-view" data-letter="appointment-bridge.svg" data-ratio="1.415929203539823">Young Editorial Board Member, <em>Advances in Bridge Engineering</em></button></li>
+          <li><button class="letter-trigger" type="button" aria-haspopup="dialog" aria-controls="letter-view" data-letter="appointment-ocean.svg" data-ratio="0.7075">Young Editorial Board Member, <span lang="zh-Hans">《海洋工程》</span> (Chinese edition)</button></li>
           <li>Local Organising Committee Member, Asia Tsunami Workshop 2026</li>
           <li>Peer Reviewer for leading journals (e.g., Coastal Engineering, Ocean Engineering) and international conferences (e.g., IAHR World Congress).</li>
         </ul>
@@ -694,6 +713,12 @@
       <small class="art-credit">Background artwork · <span class="day-art">Claude Monet, <cite>Stormy Sea</cite></span><span class="night-art">Vincent van Gogh, <cite>Seascape near Les Saintes-Maries-de-la-Mer</cite></span></small>
     </div>
   </footer>
+  <img class="letter-preview" alt="" hidden>
+  <dialog id="letter-view" aria-label="Letter of appointment">
+    <button type="button" class="research-close" aria-label="Close letter">×</button>
+    <img alt="">
+  </dialog>
+
     <script>
       (() => {
         // Both pages share one aggregate. Only a counted flag and the last total stay locally.
@@ -737,6 +762,61 @@
     </script>
   <script>
     (() => {
+      const preview = document.querySelector('.letter-preview');
+      const letterView = document.getElementById('letter-view');
+      const letterImage = letterView.querySelector('img');
+      const hideLetter = () => { preview.hidden = true; };
+
+      function previewLetter(button) {
+        if (letterView.open) return;
+        const rect = button.getBoundingClientRect();
+        const header = document.querySelector('.masthead').offsetHeight;
+        const ratio = Number(button.dataset.ratio);
+        const gutter = 16;
+        const topEdge = header + gutter;
+        const bottomEdge = innerHeight - gutter;
+        const beside = rect.left >= 430;
+        const above = rect.top - topEdge > bottomEdge - rect.bottom;
+        const room = above ? rect.top - topEdge : bottomEdge - rect.bottom;
+        const maxHeight = beside ? bottomEdge - topEdge : room - gutter;
+        const maxWidth = (beside ? rect.left : document.documentElement.clientWidth) - 2 * gutter;
+        if (maxHeight < 80 || maxWidth < 80) return;
+        const width = Math.min(580, maxWidth, ratio * Math.min(maxHeight, 610));
+        const height = width / ratio;
+        const left = beside ? rect.left - width - gutter :
+          Math.max(gutter, Math.min(rect.left, maxWidth + gutter - width));
+        const top = beside
+          ? Math.max(topEdge, Math.min(rect.top + (rect.height - height) / 2, bottomEdge - height))
+          : above ? rect.top - height - gutter : rect.bottom + gutter;
+        Object.assign(preview.style, {
+          width: width + 'px', height: height + 'px', left: left + 'px', top: top + 'px'
+        });
+        preview.src = button.dataset.letter;
+        preview.hidden = false;
+      }
+
+      document.querySelectorAll('.letter-trigger').forEach(button => {
+        button.addEventListener('pointerenter', event => {
+          if (event.pointerType === 'mouse') previewLetter(button);
+        });
+        button.addEventListener('pointerleave', hideLetter);
+        button.addEventListener('focus', () => {
+          if (button.matches(':focus-visible')) previewLetter(button);
+        });
+        button.addEventListener('blur', hideLetter);
+        button.addEventListener('click', () => {
+          hideLetter();
+          letterImage.src = button.dataset.letter;
+          letterImage.alt = 'Zihao Tang — ' + button.textContent.trim();
+          letterView.showModal();
+        });
+      });
+      letterView.addEventListener('click', () => letterView.close());
+      letterView.addEventListener('close', hideLetter);
+      document.addEventListener('keydown', event => { if (event.key === 'Escape') hideLetter(); });
+      window.addEventListener('scroll', hideLetter, {passive: true});
+      window.addEventListener('resize', hideLetter);
+
       const researchView = document.getElementById('research-view');
       document.querySelector('.research-figure').addEventListener('click', () => {
         researchView.showModal();
