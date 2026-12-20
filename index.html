@@ -788,7 +788,7 @@
         const room = above ? rowTop - topEdge : bottomEdge - rowBottom;
         const maxHeight = beside ? bottomEdge - topEdge : room - gutter;
         const maxWidth = beside
-          ? (marginRoom >= 300 ? marginRoom : sideRoom)
+          ? (marginRoom >= 200 ? marginRoom : sideRoom)
           : rightEdge - gutter;
         if (maxHeight < 80 || maxWidth < 80) return;
         const width = Math.min(360, maxWidth, ratio * Math.min(maxHeight, 370));
