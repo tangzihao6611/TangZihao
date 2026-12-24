@@ -437,6 +437,37 @@
     #letter-view img {display: block; max-width: 95vw; max-height: 90vh; max-height: 90dvh; cursor: zoom-out}
     body:has(#letter-view[open]) {overflow: hidden}
     @media print {.letter-trigger {text-decoration: none} .letter-preview, #letter-view {display: none}}
+    .review-journals {list-style: none; padding: 0; margin: 0; container-type: inline-size}
+    .review-journals li + li {margin-top: .25em}
+    .review-journals button {
+      width: 100%; display: flex; align-items: center; gap: .65em; position: relative;
+      text-align: left; padding: .25em 0; min-height: 2em; line-height: 1.4;
+      scroll-margin-block: 3em;
+    }
+    .review-name {
+      text-decoration: underline dotted var(--accent) 1px; text-underline-offset: .22em;
+    }
+    .review-total {
+      visibility: hidden; position: absolute; inset-inline-start: 0; bottom: calc(100% + 3px);
+      z-index: 3; pointer-events: none; border-radius: 5px; font-weight: 600; font-size: .83em;
+      line-height: 1.5; padding: .16em .65em; white-space: nowrap;
+      background: var(--accent); color: var(--paper); font-variant-numeric: tabular-nums;
+    }
+    .review-journals [aria-expanded="true"] {color: var(--accent)}
+    .review-journals [aria-expanded="true"] .review-name {text-decoration-style: solid}
+    .review-journals [aria-expanded="true"] .review-total {visibility: visible}
+    @container (min-width: 32em) {
+      .review-journals button::after {
+        content: ""; flex: 1; border-bottom: 1px dotted var(--line); visibility: hidden;
+      }
+      .review-journals [aria-expanded="true"]::after {visibility: visible}
+      .review-total {position: static; order: 1; flex: none}
+    }
+    @media (pointer: coarse) {.review-journals button {min-height: 44px}}
+    @media print {
+      .review-journals .review-total {position: static; margin-left: auto; visibility: visible; color: inherit; background: none}
+      .review-name {text-decoration: none}
+    }
   </style>
   <script>
     // Keep existing links to individual publication years working.
@@ -685,7 +716,22 @@
           <li><button class="letter-trigger" type="button" aria-haspopup="dialog" aria-controls="letter-view" data-letter="appointment-bridge.svg" data-preview-width="420" data-ratio="1.415929203539823">Young Editorial Board Member, <em>Advances in Bridge Engineering</em></button></li>
           <li><button class="letter-trigger" type="button" aria-haspopup="dialog" aria-controls="letter-view" data-letter="appointment-ocean.svg" data-ratio="0.7075">Young Editorial Board Member, <span lang="zh-Hans">《海洋工程》</span> (Chinese edition)</button></li>
           <li>Local Organising Committee Member, Asia Tsunami Workshop 2026</li>
-          <li>Peer Reviewer for leading journals (e.g., Coastal Engineering, Ocean Engineering) and international conferences (e.g., IAHR World Congress).</li>
+          <li>Reviewer for international conferences, including the IAHR World Congress.</li>
+        </ul>
+      </div>
+      <div class="timeline" id="journal-reviews">
+        <div class="time" id="review-heading">Journal Peer Review</div>
+        <ul class="review-journals" aria-labelledby="review-heading">
+          <li><button type="button" aria-expanded="false" aria-controls="review-1"><span class="review-name">Ocean Engineering</span><span class="review-total" id="review-1">31 reviews</span></button></li>
+          <li><button type="button" aria-expanded="false" aria-controls="review-2"><span class="review-name">Coastal Engineering</span><span class="review-total" id="review-2">25 reviews</span></button></li>
+          <li><button type="button" aria-expanded="false" aria-controls="review-3"><span class="review-name">Environmental Fluid Mechanics</span><span class="review-total" id="review-3">3 manuscripts</span></button></li>
+          <li><button type="button" aria-expanded="false" aria-controls="review-4"><span class="review-name">International Journal of Sediment Research</span><span class="review-total" id="review-4">2 reviews</span></button></li>
+          <li><button type="button" aria-expanded="false" aria-controls="review-5"><span class="review-name">Archives of Computational Methods in Engineering</span><span class="review-total" id="review-5">1 manuscript</span></button></li>
+          <li><button type="button" aria-expanded="false" aria-controls="review-6"><span class="review-name">Journal of Hydro-environment Research</span><span class="review-total" id="review-6">1 review</span></button></li>
+          <li><button type="button" aria-expanded="false" aria-controls="review-7"><span class="review-name">Journal of Ocean Engineering and Marine Energy</span><span class="review-total" id="review-7">1 manuscript</span></button></li>
+          <li><button type="button" aria-expanded="false" aria-controls="review-8"><span class="review-name">Measurement</span><span class="review-total" id="review-8">1 review</span></button></li>
+          <li><button type="button" aria-expanded="false" aria-controls="review-9"><span class="review-name">Modeling Earth Systems and Environment</span><span class="review-total" id="review-9">1 manuscript</span></button></li>
+          <li><button type="button" aria-expanded="false" aria-controls="review-10"><span class="review-name">Ocean Dynamics</span><span class="review-total" id="review-10">1 manuscript</span></button></li>
         </ul>
       </div>
     </section>
@@ -993,5 +1039,36 @@
         setInterval(() => { if (!document.hidden) refresh(); }, 1800000);
       })();
     </script>
+  <script>
+    (() => {
+      const list = document.querySelector('.review-journals');
+      const buttons = list.querySelectorAll('button');
+      function show(active) {
+        buttons.forEach(button => button.setAttribute('aria-expanded', String(button === active)));
+      }
+      buttons.forEach(button => {
+        button.addEventListener('pointerenter', e => {
+          if (e.pointerType === 'mouse') show(button);
+        });
+        button.addEventListener('pointerleave', e => {
+          if (e.pointerType === 'mouse') button.setAttribute('aria-expanded', 'false');
+        });
+        button.addEventListener('focus', () => {
+          if (button.matches(':focus-visible')) show(button);
+        });
+        button.addEventListener('blur', () => button.setAttribute('aria-expanded', 'false'));
+        button.addEventListener('click', e => {
+          if (e.pointerType === 'mouse') show(button);
+          else show(button.getAttribute('aria-expanded') === 'true' ? null : button);
+        });
+      });
+      document.addEventListener('pointerdown', e => {
+        if (!list.contains(e.target)) show(null);
+      });
+      list.addEventListener('keydown', e => {
+        if (e.key === 'Escape') show(null);
+      });
+    })();
+  </script>
 </body>
 </html>
