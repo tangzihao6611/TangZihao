@@ -448,11 +448,11 @@
           </figure>
         </div>
       <div class="pub-jumps">
-        <a href="#first-corresponding">First or corresponding author ↓</a>
-        <a href="#co-authored">Other co-authored papers ↓</a>
+        <a href="#first-corresponding">First or corresponding author&nbsp;<span class="paper-count">(10)</span>&nbsp;↓</a>
+        <a href="#co-authored">Other co-authored papers&nbsp;<span class="paper-count">(7)</span>&nbsp;↓</a>
       </div>
       <section id="first-corresponding" aria-labelledby="first-corresponding-title">
-        <h2 id="first-corresponding-title">First or Corresponding Author</h2>
+        <h2 id="first-corresponding-title">First or Corresponding Author&nbsp;<span class="paper-count">(10)</span></h2>
         <h3 class="pub-year" id="first-corresponding-2026">2026</h3>
         <div class="publication-list" role="group" aria-labelledby="first-corresponding-2026">
           <article class="publication">
@@ -551,7 +551,7 @@
       </section>
 
       <section id="co-authored" aria-labelledby="co-authored-title">
-        <h2 id="co-authored-title">Other Co-authored Papers</h2>
+        <h2 id="co-authored-title">Other Co-authored Papers&nbsp;<span class="paper-count">(7)</span></h2>
         <h3 class="pub-year" id="co-authored-2027">2027</h3>
         <div class="publication-list" role="group" aria-labelledby="co-authored-2027">
           <article class="publication">
@@ -623,6 +623,17 @@
       </section>
       <p class="pub-return"><a href="#home">Back to top ↑</a><a href="./#home">Home</a></p>
     </main>
+    <script>
+      for (const group of document.querySelectorAll('.pub-jumps a[href^="#"]')) {
+        const section = document.getElementById(group.hash.slice(1));
+        if (!section) continue;
+        const total = section.querySelectorAll('article.publication').length;
+        for (const label of [group, section.querySelector('h2')]) {
+          const count = label?.querySelector('.paper-count');
+          if (count) count.textContent = '(' + total + ')';
+        }
+      }
+    </script>
 
   </div>
   <footer>
