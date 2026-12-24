@@ -468,6 +468,26 @@
       .review-journals .review-total {position: static; margin-left: auto; visibility: visible; color: inherit; background: none}
       .review-name {text-decoration: none}
     }
+    .review-toggle {
+      display: flex; align-items: center; justify-content: center;
+      margin: 2px auto 0; min-height: 40px; padding: 0 10px; gap: 12px;
+      color: var(--accent); border-radius: 5px;
+    }
+    .review-toggle[hidden] {display: none}
+    .review-toggle::before, .review-toggle::after {
+      content: ""; width: 2.5em; height: 1px; background: currentColor; opacity: .35;
+    }
+    .review-toggle span {
+      width: .62em; height: .62em; border: solid currentColor; border-width: 0 2px 2px 0;
+      transform: translateY(-22%) rotate(45deg);
+    }
+    .review-toggle[aria-expanded="true"] span {transform: translateY(22%) rotate(225deg)}
+    .review-toggle:is(:hover, :focus-visible) {background: color-mix(in srgb, var(--accent) 9%, transparent)}
+    @media screen {
+      .review-journals.is-collapsed > li:nth-child(n+6) {display: none}
+    }
+    @media (pointer: coarse) {.review-toggle {min-height: 44px}}
+    @media print {.review-toggle {display: none}}
   </style>
   <script>
     // Keep existing links to individual publication years working.
@@ -721,19 +741,24 @@
       </div>
       <div class="timeline" id="journal-reviews">
         <div class="time" id="review-heading">Journal Peer Review</div>
-        <ul class="review-journals" aria-labelledby="review-heading">
-          <li><button type="button" aria-expanded="false" aria-controls="review-1"><span class="review-name">Ocean Engineering</span><span class="review-total" id="review-1">Completed 31 reviews</span></button></li>
-          <li><button type="button" aria-expanded="false" aria-controls="review-2"><span class="review-name">Coastal Engineering</span><span class="review-total" id="review-2">Completed 25 reviews</span></button></li>
-          <li><button type="button" aria-expanded="false" aria-controls="review-11"><span class="review-name">Journal of Hydraulic Engineering</span><span class="review-total" id="review-11">Completed 10 reviews</span></button></li>
-          <li><button type="button" aria-expanded="false" aria-controls="review-3"><span class="review-name">Environmental Fluid Mechanics</span><span class="review-total" id="review-3">Completed 3 reviews</span></button></li>
-          <li><button type="button" aria-expanded="false" aria-controls="review-4"><span class="review-name">International Journal of Sediment Research</span><span class="review-total" id="review-4">Completed 2 reviews</span></button></li>
-          <li><button type="button" aria-expanded="false" aria-controls="review-5"><span class="review-name">Archives of Computational Methods in Engineering</span><span class="review-total" id="review-5">Completed 1 review</span></button></li>
-          <li><button type="button" aria-expanded="false" aria-controls="review-6"><span class="review-name">Journal of Hydro-environment Research</span><span class="review-total" id="review-6">Completed 1 review</span></button></li>
-          <li><button type="button" aria-expanded="false" aria-controls="review-7"><span class="review-name">Journal of Ocean Engineering and Marine Energy</span><span class="review-total" id="review-7">Completed 1 review</span></button></li>
-          <li><button type="button" aria-expanded="false" aria-controls="review-8"><span class="review-name">Measurement</span><span class="review-total" id="review-8">Completed 1 review</span></button></li>
-          <li><button type="button" aria-expanded="false" aria-controls="review-9"><span class="review-name">Modeling Earth Systems and Environment</span><span class="review-total" id="review-9">Completed 1 review</span></button></li>
-          <li><button type="button" aria-expanded="false" aria-controls="review-10"><span class="review-name">Ocean Dynamics</span><span class="review-total" id="review-10">Completed 1 review</span></button></li>
-        </ul>
+        <div>
+          <ul id="journal-list" class="review-journals" aria-labelledby="review-heading">
+            <li><button type="button" aria-expanded="false" aria-controls="review-1"><span class="review-name">Ocean Engineering</span><span class="review-total" id="review-1">Completed 31 reviews</span></button></li>
+            <li><button type="button" aria-expanded="false" aria-controls="review-2"><span class="review-name">Coastal Engineering</span><span class="review-total" id="review-2">Completed 25 reviews</span></button></li>
+            <li><button type="button" aria-expanded="false" aria-controls="review-11"><span class="review-name">Journal of Hydraulic Engineering</span><span class="review-total" id="review-11">Completed 10 reviews</span></button></li>
+            <li><button type="button" aria-expanded="false" aria-controls="review-3"><span class="review-name">Environmental Fluid Mechanics</span><span class="review-total" id="review-3">Completed 3 reviews</span></button></li>
+            <li><button type="button" aria-expanded="false" aria-controls="review-4"><span class="review-name">International Journal of Sediment Research</span><span class="review-total" id="review-4">Completed 2 reviews</span></button></li>
+            <li><button type="button" aria-expanded="false" aria-controls="review-5"><span class="review-name">Archives of Computational Methods in Engineering</span><span class="review-total" id="review-5">Completed 1 review</span></button></li>
+            <li><button type="button" aria-expanded="false" aria-controls="review-6"><span class="review-name">Journal of Hydro-environment Research</span><span class="review-total" id="review-6">Completed 1 review</span></button></li>
+            <li><button type="button" aria-expanded="false" aria-controls="review-7"><span class="review-name">Journal of Ocean Engineering and Marine Energy</span><span class="review-total" id="review-7">Completed 1 review</span></button></li>
+            <li><button type="button" aria-expanded="false" aria-controls="review-8"><span class="review-name">Measurement</span><span class="review-total" id="review-8">Completed 1 review</span></button></li>
+            <li><button type="button" aria-expanded="false" aria-controls="review-9"><span class="review-name">Modeling Earth Systems and Environment</span><span class="review-total" id="review-9">Completed 1 review</span></button></li>
+            <li><button type="button" aria-expanded="false" aria-controls="review-10"><span class="review-name">Ocean Dynamics</span><span class="review-total" id="review-10">Completed 1 review</span></button></li>
+          </ul>
+          <button type="button" class="review-toggle" aria-controls="journal-list" aria-expanded="false" aria-label="Show all journals" hidden>
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -1044,6 +1069,26 @@
     (() => {
       const list = document.querySelector('.review-journals');
       const buttons = list.querySelectorAll('button');
+      const toggle = document.querySelector('.review-toggle');
+      const total = list.children.length;
+      if (total > 5) {
+        function setExpanded(expanded) {
+          show(null);
+          list.classList.toggle('is-collapsed', !expanded);
+          toggle.setAttribute('aria-expanded', String(expanded));
+          const label = expanded ? 'Show fewer journals' : 'Show all ' + total + ' journals';
+          toggle.setAttribute('aria-label', label);
+          toggle.title = label;
+        }
+        setExpanded(false);
+        toggle.hidden = false;
+        toggle.addEventListener('click', event => {
+          const expand = toggle.getAttribute('aria-expanded') !== 'true';
+          setExpanded(expand);
+          if (expand && event.detail === 0) buttons[5].focus();
+          if (!expand) toggle.scrollIntoView({block: 'nearest'});
+        });
+      }
       function show(active) {
         buttons.forEach(button => button.setAttribute('aria-expanded', String(button === active)));
       }
