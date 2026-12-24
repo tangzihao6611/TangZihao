@@ -439,6 +439,7 @@
     @media print {.letter-trigger {text-decoration: none} .letter-preview, #letter-view {display: none}}
     .review-journals {list-style: none; padding: 0; margin: 0; container-type: inline-size}
     .review-journals li + li {margin-top: .25em}
+    .review-journals li.conference-review {border-top: 1px solid var(--line); margin-top: .55em; padding-top: .7em}
     .review-journals button {
       width: 100%; display: flex; align-items: center; gap: .65em; position: relative;
       text-align: left; padding: .25em 0; min-height: 2em; line-height: 1.4;
@@ -736,11 +737,10 @@
           <li><button class="letter-trigger" type="button" aria-haspopup="dialog" aria-controls="letter-view" data-letter="appointment-bridge.svg" data-preview-width="420" data-ratio="1.415929203539823">Young Editorial Board Member, <em>Advances in Bridge Engineering</em></button></li>
           <li><button class="letter-trigger" type="button" aria-haspopup="dialog" aria-controls="letter-view" data-letter="appointment-ocean.svg" data-ratio="0.7075">Young Editorial Board Member, <span lang="zh-Hans">《海洋工程》</span> (Chinese edition)</button></li>
           <li>Local Organising Committee Member, Asia Tsunami Workshop 2026</li>
-          <li>Reviewer for international conferences, including the IAHR World Congress.</li>
         </ul>
       </div>
       <div class="timeline" id="journal-reviews">
-        <div class="time" id="review-heading">Journal Peer Review</div>
+        <div class="time" id="review-heading">Peer Review</div>
         <div>
           <ul id="journal-list" class="review-journals" aria-labelledby="review-heading">
             <li><button type="button" aria-expanded="false" aria-controls="review-1"><span class="review-name">Ocean Engineering</span><span class="review-total" id="review-1">Completed 31 reviews</span></button></li>
@@ -754,8 +754,9 @@
             <li><button type="button" aria-expanded="false" aria-controls="review-8"><span class="review-name">Measurement</span><span class="review-total" id="review-8">Completed 1 review</span></button></li>
             <li><button type="button" aria-expanded="false" aria-controls="review-9"><span class="review-name">Modeling Earth Systems and Environment</span><span class="review-total" id="review-9">Completed 1 review</span></button></li>
             <li><button type="button" aria-expanded="false" aria-controls="review-10"><span class="review-name">Ocean Dynamics</span><span class="review-total" id="review-10">Completed 1 review</span></button></li>
+            <li class="conference-review">Reviewer for international conferences, including the IAHR World Congress.</li>
           </ul>
-          <button type="button" class="review-toggle" aria-controls="journal-list" aria-expanded="false" aria-label="Show all journals" hidden>
+          <button type="button" class="review-toggle" aria-controls="journal-list" aria-expanded="false" aria-label="Show all peer review activities" hidden>
             <span aria-hidden="true"></span>
           </button>
         </div>
@@ -1076,7 +1077,7 @@
           show(null);
           list.classList.toggle('is-collapsed', !expanded);
           toggle.setAttribute('aria-expanded', String(expanded));
-          const label = expanded ? 'Show fewer journals' : 'Show all ' + total + ' journals';
+          const label = expanded ? 'Show fewer peer review activities' : 'Show all peer review activities';
           toggle.setAttribute('aria-label', label);
           toggle.title = label;
         }
