@@ -348,6 +348,46 @@
       .pub-jumps {flex-direction: column; align-items: flex-start}
       .pub-links {gap: .25em 0}
     }
+    .pub-links {align-items: center; row-gap: .35em}
+    .paper-cites {
+      display: inline-flex; align-items: center; gap: .5em; margin-inline-start: auto;
+      padding-inline-start: .8em; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    .paper-cites a {text-decoration: none}
+    .paper-cites a:hover {text-decoration: underline}
+    .paper-trend {
+      display: inline-flex; align-items: end; gap: 3px; color: var(--accent);
+      background: none; border: 1px solid var(--line); border-radius: 5px;
+      padding: 6px 8px; height: 32px; cursor: pointer; font: inherit;
+    }
+    .paper-trend:hover, .paper-trend[aria-expanded="true"] {border-color: currentColor}
+    .paper-trend::after {
+      content: ""; width: 6px; height: 6px; margin: auto 1px auto 5px;
+      border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg);
+    }
+    .paper-trend[aria-expanded="true"]::after {transform: translateY(2px) rotate(225deg)}
+    .paper-trend i, .paper-years i {
+      display: block; width: 5px; background: var(--accent); border-radius: 2px 2px 0 0;
+      height: max(1px, calc(18px * var(--share)));
+    }
+    .paper-years {
+      grid-column: 1 / -1; margin: .7em 0 0; padding: .85em 0 0;
+      border-top: 1px solid var(--line); font-size: .82em; color: var(--muted);
+    }
+    .paper-years figcaption {font-weight: 600; color: var(--ink)}
+    .paper-years > div {
+      display: flex; align-items: flex-end; margin: .6em 0 .25em;
+      overflow-x: auto; font-variant-numeric: tabular-nums;
+    }
+    .paper-years span {flex: 0 0 3.8em; text-align: center}
+    .paper-years b {display: block; color: var(--ink)}
+    .paper-years i {width: 1.55em; height: calc(3.6em * var(--share)); margin: .2em auto 0}
+    .paper-years time {display: block; border-top: 1px solid var(--line); padding-top: .25em}
+    @media (max-width: 580px) {
+      .paper-cites {width: 100%; margin-top: .35em; padding: 0; gap: .85em}
+      .paper-trend {height: 36px; padding: 8px 10px}
+      .paper-years {margin-top: 0}
+    }
   </style>
   <script>
     // Singapore city centre. UTC timestamps give the same result in every visitor's time zone.
@@ -423,24 +463,24 @@
           <div class="scholar-summary">
             <h1>Publications</h1>
             <div class="stats">
-              <span><strong data-scholar="citations">315</strong> citations</span>
+              <span><strong data-scholar="citations">316</strong> citations</span>
               <span>h-index <strong data-scholar="h">9</strong></span>
               <span>i10-index <strong data-scholar="i10">9</strong></span>
             </div>
-            <p class="metrics-date"><a href="https://scholar.google.com/citations?user=mx97udIAAAAJ&amp;hl=en">Google Scholar</a> · Last checked <time data-checked datetime="2026-12-21T09:37:00+08:00">21 Dec 2026, 09:37 SGT</time></p>
+            <p class="metrics-date"><a href="https://scholar.google.com/citations?user=mx97udIAAAAJ&amp;hl=en">Google Scholar</a> · Last checked <time data-checked datetime="2026-12-26T12:26:00+08:00">26 Dec 2026, 12:26 SGT</time></p>
           </div>
           <figure class="annual-chart">
             <figcaption>Citations by year</figcaption>
             <div class="citation-plot">
               <div class="citation-series" style="--series-width:19.95em">
                 <svg viewBox="0 0 700 100" preserveAspectRatio="none" aria-hidden="true">
-                  <polyline points="50,90.235 150,91.118 250,77.000 350,62.000 450,26.706 550,22.294 650,2.000" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+                  <polyline points="50,90.235 150,91.118 250,77.000 350,62.000 450,25.824 550,22.294 650,2.000" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
                 </svg>
                 <span style="--level:9.765"><b>2</b><i></i><time datetime="2020">2020</time></span>
                 <span style="--level:8.882"><b>1</b><i></i><time datetime="2021">2021</time></span>
                 <span style="--level:23"><b>17</b><i></i><time datetime="2022">2022</time></span>
                 <span style="--level:38"><b>34</b><i></i><time datetime="2023">2023</time></span>
-                <span style="--level:73.294"><b>74</b><i></i><time datetime="2024">2024</time></span>
+                <span style="--level:74.176"><b>75</b><i></i><time datetime="2024">2024</time></span>
                 <span style="--level:77.706"><b>79</b><i></i><time datetime="2025">2025</time></span>
                 <span style="--level:98"><b>102</b><i></i><time datetime="2026">2026</time></span>
               </div>
@@ -455,7 +495,7 @@
         <h2 id="first-corresponding-title">First or Corresponding Author&nbsp;<span class="paper-count">(10)</span></h2>
         <h3 class="pub-year" id="first-corresponding-2026">2026</h3>
         <div class="publication-list" role="group" aria-labelledby="first-corresponding-2026">
-          <article class="publication">
+          <article class="publication" data-paper="roLk4NBRz8UC">
           <a class="journal-cover" href="https://doi.org/10.1016/j.coastaleng.2025.104936" aria-label="Open article in Coastal Engineering"><img src="https://secure-ecsd.elsevier.com/covers/80/Tango2/largest/03783839.jpg" alt="Coastal Engineering journal cover" title="Coastal Engineering · Representative journal cover" width="90" height="120" referrerpolicy="no-referrer" /></a>
           <div>
             <h4 class="pub-title"><a href="https://doi.org/10.1016/j.coastaleng.2025.104936">Vertical contraction scour beneath solid and porous obstacles in steady currents: A numerical and theoretical study</a></h4>
@@ -463,7 +503,7 @@
             <div class="pub-links"><a class="small-link" href="https://doi.org/10.1016/j.coastaleng.2025.104936">DOI</a><span class="small-link">CFD</span><span class="small-link">Porous obstacles</span></div>
           </div>
         </article>
-          <article class="publication">
+          <article class="publication" data-paper="UebtZRa9Y70C">
           <a class="journal-cover" href="https://doi.org/10.1016/j.oceaneng.2026.124597" aria-label="Open article in Ocean Engineering"><img src="https://secure-ecsd.elsevier.com/covers/80/Tango2/largest/00298018.jpg" alt="Ocean Engineering journal cover" title="Ocean Engineering · Representative journal cover" width="90" height="120" referrerpolicy="no-referrer" /></a>
           <div>
             <h4 class="pub-title"><a href="https://doi.org/10.1016/j.oceaneng.2026.124597">Effects of flow intensity and vibration–flow alignment angle on riprap protection around a vibrating monopile: An experimental study</a></h4>
@@ -471,7 +511,7 @@
             <div class="pub-links"><a class="small-link" href="https://doi.org/10.1016/j.oceaneng.2026.124597">DOI</a><span class="small-link">Riprap protection</span><span class="small-link">Vibrating monopile</span></div>
           </div>
         </article>
-          <article class="publication">
+          <article class="publication" data-paper="Se3iqnhoufwC">
           <a class="journal-cover" href="https://doi.org/10.1061/JHEND8.HYENG-14675" aria-label="Open article in Journal of Hydraulic Engineering"><img src="https://www.asce.org/-/media/asce-images-and-files/communities/institutes-and-technical-groups/environmental-and-water-resources/images/journal-hydraulic-engineering.jpg?cx=0&amp;cy=0&amp;cw=408&amp;ch=556&amp;hash=B83B41416582D367CAED70DC257DAC41" alt="Journal of Hydraulic Engineering journal cover" title="Journal of Hydraulic Engineering · Representative journal cover" width="90" height="120" referrerpolicy="no-referrer" /></a>
           <div>
             <h4 class="pub-title"><a href="https://doi.org/10.1061/JHEND8.HYENG-14675">Flood Inundation-Induced Bridge Pressure Scour: Developing New Prediction Equations and Exploring Machine-Learning Methods</a></h4>
@@ -482,7 +522,7 @@
         </div>
         <h3 class="pub-year" id="first-corresponding-2025">2025</h3>
         <div class="publication-list" role="group" aria-labelledby="first-corresponding-2025">
-          <article class="publication">
+          <article class="publication" data-paper="ufrVoPGSRksC">
           <a class="journal-cover" href="https://doi.org/10.1016/j.jhydrol.2025.132852" aria-label="Open article in Journal of Hydrology"><img src="https://secure-ecsd.elsevier.com/covers/80/Tango2/largest/00221694.jpg" alt="Journal of Hydrology journal cover" title="Journal of Hydrology · Representative journal cover" width="90" height="120" referrerpolicy="no-referrer" /></a>
           <div>
             <h4 class="pub-title"><a href="https://doi.org/10.1016/j.jhydrol.2025.132852">Multi-resolution reconstruction of longitudinal streambed footprints using embedded sparse convolutional autoencoders</a></h4>
@@ -490,7 +530,7 @@
             <div class="pub-links"><a class="small-link" href="https://doi.org/10.1016/j.jhydrol.2025.132852">DOI</a><span class="corresponding">Corresponding author</span><span class="small-link">Deep learning</span><span class="small-link">Streambed footprints</span></div>
           </div>
         </article>
-          <article class="publication">
+          <article class="publication" data-paper="LkGwnXOMwfcC">
           <a class="journal-cover" href="https://doi.org/10.1016/j.ijsrc.2025.05.003" aria-label="Open article in International Journal of Sediment Research"><img src="https://ars.els-cdn.com/content/image/X10016279.jpg" alt="International Journal of Sediment Research journal cover" title="International Journal of Sediment Research · Representative journal cover" width="90" height="120" referrerpolicy="no-referrer" /></a>
           <div>
             <h4 class="pub-title"><a href="https://doi.org/10.1016/j.ijsrc.2025.05.003">Performance of microbially induced calcite precipitation (MICP) as a local scour countermeasure for offshore wind turbine monopile foundation</a></h4>
@@ -501,7 +541,7 @@
         </div>
         <h3 class="pub-year" id="first-corresponding-2024">2024</h3>
         <div class="publication-list" role="group" aria-labelledby="first-corresponding-2024">
-          <article class="publication">
+          <article class="publication" data-paper="eQOLeE2rZwMC">
           <a class="journal-cover" href="https://doi.org/10.1016/j.oceaneng.2024.117369" aria-label="Open article in Ocean Engineering"><img src="https://secure-ecsd.elsevier.com/covers/80/Tango2/largest/00298018.jpg" alt="Ocean Engineering journal cover" title="Ocean Engineering · Representative journal cover" width="90" height="120" referrerpolicy="no-referrer" /></a>
           <div>
             <h4 class="pub-title"><a href="https://doi.org/10.1016/j.oceaneng.2024.117369">Experimental study of bed solidification as a local scour countermeasure for offshore wind turbine monopile foundations</a></h4>
@@ -512,7 +552,7 @@
         </div>
         <h3 class="pub-year" id="first-corresponding-2023">2023</h3>
         <div class="publication-list" role="group" aria-labelledby="first-corresponding-2023">
-          <article class="publication">
+          <article class="publication" data-paper="W7OEmFMy1HYC">
           <a class="journal-cover" href="https://doi.org/10.1016/j.coastaleng.2023.104324" aria-label="Open article in Coastal Engineering"><img src="https://secure-ecsd.elsevier.com/covers/80/Tango2/largest/03783839.jpg" alt="Coastal Engineering journal cover" title="Coastal Engineering · Representative journal cover" width="90" height="120" referrerpolicy="no-referrer" /></a>
           <div>
             <h4 class="pub-title"><a href="https://doi.org/10.1016/j.coastaleng.2023.104324">Experimental study of collar protection for local scour reduction around offshore wind turbine monopile foundations</a></h4>
@@ -520,7 +560,7 @@
             <div class="pub-links"><a class="small-link" href="https://doi.org/10.1016/j.coastaleng.2023.104324">DOI</a><span class="small-link">Collar protection</span><span class="small-link">Highly Cited Paper</span></div>
           </div>
         </article>
-          <article class="publication">
+          <article class="publication" data-paper="YsMSGLbcyi4C">
           <a class="journal-cover" href="https://doi.org/10.1016/j.coastaleng.2023.104392" aria-label="Open article in Coastal Engineering"><img src="https://secure-ecsd.elsevier.com/covers/80/Tango2/largest/03783839.jpg" alt="Coastal Engineering journal cover" title="Coastal Engineering · Representative journal cover" width="90" height="120" referrerpolicy="no-referrer" /></a>
           <div>
             <h4 class="pub-title"><a href="https://doi.org/10.1016/j.coastaleng.2023.104392">Performance of riprap armour at vibrating offshore wind turbine monopile foundations</a></h4>
@@ -531,7 +571,7 @@
         </div>
         <h3 class="pub-year" id="first-corresponding-2022">2022</h3>
         <div class="publication-list" role="group" aria-labelledby="first-corresponding-2022">
-          <article class="publication">
+          <article class="publication" data-paper="UeHWp8X0CEIC">
           <a class="journal-cover" href="https://doi.org/10.1061/(ASCE)HY.1943-7900.0002005" aria-label="Open article in Journal of Hydraulic Engineering"><img src="https://www.asce.org/-/media/asce-images-and-files/communities/institutes-and-technical-groups/environmental-and-water-resources/images/journal-hydraulic-engineering.jpg?cx=0&amp;cy=0&amp;cw=408&amp;ch=556&amp;hash=B83B41416582D367CAED70DC257DAC41" alt="Journal of Hydraulic Engineering journal cover" title="Journal of Hydraulic Engineering · Representative journal cover" width="90" height="120" referrerpolicy="no-referrer" /></a>
           <div>
             <h4 class="pub-title"><a href="https://doi.org/10.1061/(ASCE)HY.1943-7900.0002005">Hydrodynamic Uplift Forces on Submerged Bridge Decks during Bedform Migration</a></h4>
@@ -539,7 +579,7 @@
             <div class="pub-links"><a class="small-link" href="https://doi.org/10.1061/(ASCE)HY.1943-7900.0002005">DOI</a><span class="small-link">Bridge decks</span><span class="small-link">Bedform migration</span></div>
           </div>
         </article>
-          <article class="publication">
+          <article class="publication" data-paper="u-x6o8ySG0sC">
           <a class="journal-cover" href="https://doi.org/10.1016/j.wse.2021.12.010" aria-label="Open article in Water Science and Engineering"><img src="https://ars.els-cdn.com/content/image/X16742370.jpg" alt="Water Science and Engineering journal cover" title="Water Science and Engineering · Representative journal cover" width="90" height="120" referrerpolicy="no-referrer" /></a>
           <div>
             <h4 class="pub-title"><a href="https://doi.org/10.1016/j.wse.2021.12.010">Countermeasures for local scour at offshore wind turbine monopile foundations: A review</a></h4>
@@ -554,7 +594,7 @@
         <h2 id="co-authored-title">Other Co-authored Papers&nbsp;<span class="paper-count">(7)</span></h2>
         <h3 class="pub-year" id="co-authored-2027">2027</h3>
         <div class="publication-list" role="group" aria-labelledby="co-authored-2027">
-          <article class="publication">
+          <article class="publication" data-paper="5nxA0vEk-isC">
           <a class="journal-cover" href="https://doi.org/10.1016/j.coastaleng.2026.105215" aria-label="Open article in Coastal Engineering"><img src="https://secure-ecsd.elsevier.com/covers/80/Tango2/largest/03783839.jpg" alt="Coastal Engineering journal cover" title="Coastal Engineering · Representative journal cover" width="90" height="120" referrerpolicy="no-referrer" /></a>
           <div>
             <h4 class="pub-title"><a href="https://doi.org/10.1016/j.coastaleng.2026.105215">Local scour and scour-induced displacement of cubic artificial reefs</a></h4>
@@ -565,7 +605,7 @@
         </div>
         <h3 class="pub-year" id="co-authored-2022">2022</h3>
         <div class="publication-list" role="group" aria-labelledby="co-authored-2022">
-          <article class="publication">
+          <article class="publication" data-paper="qjMakFHDy7sC">
           <a class="journal-cover" href="https://doi.org/10.1016/j.oceaneng.2022.111558" aria-label="Open article in Ocean Engineering"><img src="https://secure-ecsd.elsevier.com/covers/80/Tango2/largest/00298018.jpg" alt="Ocean Engineering journal cover" title="Ocean Engineering · Representative journal cover" width="90" height="120" referrerpolicy="no-referrer" /></a>
           <div>
             <h4 class="pub-title"><a href="https://doi.org/10.1016/j.oceaneng.2022.111558">The use of backfilling to remediate sand motion issues around vibrating monopile foundations</a></h4>
@@ -573,7 +613,7 @@
             <div class="pub-links"><a class="small-link" href="https://doi.org/10.1016/j.oceaneng.2022.111558">DOI</a><span class="small-link">Backfilling</span></div>
           </div>
         </article>
-          <article class="publication">
+          <article class="publication" data-paper="d1gkVwhDpl0C">
           <a class="journal-cover" href="https://doi.org/10.1016/j.oceaneng.2021.110344" aria-label="Open article in Ocean Engineering"><img src="https://secure-ecsd.elsevier.com/covers/80/Tango2/largest/00298018.jpg" alt="Ocean Engineering journal cover" title="Ocean Engineering · Representative journal cover" width="90" height="120" referrerpolicy="no-referrer" /></a>
           <div>
             <h4 class="pub-title"><a href="https://doi.org/10.1016/j.oceaneng.2021.110344">Study of wave-induced seabed response around twin pipelines in sandy seabed through laboratory experiments and numerical simulations</a></h4>
@@ -581,7 +621,7 @@
             <div class="pub-links"><a class="small-link" href="https://doi.org/10.1016/j.oceaneng.2021.110344">DOI</a><span class="small-link">Seabed response</span></div>
           </div>
         </article>
-          <article class="publication">
+          <article class="publication" data-paper="2osOgNQ5qMEC">
           <a class="journal-cover" href="https://doi.org/10.1007/s11802-022-4750-7" aria-label="Open article in Journal of Ocean University of China"><img src="https://media.springernature.com/w72/springer-static/cover-hires/journal/11802?as=webp" alt="Journal of Ocean University of China journal cover" title="Journal of Ocean University of China · Representative journal cover" width="90" height="120" referrerpolicy="no-referrer" /></a>
           <div>
             <h4 class="pub-title"><a href="https://doi.org/10.1007/s11802-022-4750-7">Numerical Simulation and Analysis of Storm Surges Under Different Extreme Weather Event and Typhoon Experiments in the South Yellow Sea</a></h4>
@@ -589,7 +629,7 @@
             <div class="pub-links"><a class="small-link" href="https://doi.org/10.1007/s11802-022-4750-7">DOI</a><span class="small-link">Storm surges</span></div>
           </div>
         </article>
-          <article class="publication">
+          <article class="publication" data-paper="Y0pCki6q_DkC">
           <a class="journal-cover" href="https://search.informit.org/doi/abs/10.3316/informit.262508578302963" aria-label="Open article in Australasian Coasts &amp; Ports 2021"><span class="proceedings-cover" aria-hidden="true"><span>Australasian</span> <strong>Coasts<br>&amp; Ports</strong> <span>2021</span></span></a>
           <div>
             <h4 class="pub-title"><a href="https://search.informit.org/doi/abs/10.3316/informit.262508578302963">Optimisation of a falling toe for river mouth scour protection - results from a physical model study</a></h4>
@@ -600,7 +640,7 @@
         </div>
         <h3 class="pub-year" id="co-authored-2019">2019</h3>
         <div class="publication-list" role="group" aria-labelledby="co-authored-2019">
-          <article class="publication">
+          <article class="publication" data-paper="zYLM7Y9cAGgC">
           <a class="journal-cover" href="https://jour.hhu.edu.cn/hhdxxbzr/article/abstract/xb201901009" aria-label="Open article in Journal of Hohai University (Natural Sciences)"><img src="https://jour.hhu.edu.cn/uploadfile/cover/hhdxxbzr/2018_3_small.jpg" alt="Journal of Hohai University (Natural Sciences) journal cover" title="Journal of Hohai University (Natural Sciences) · Representative journal cover" width="90" height="120" referrerpolicy="no-referrer" /></a>
           <div>
             <h4 class="pub-title"><a href="https://jour.hhu.edu.cn/hhdxxbzr/article/abstract/xb201901009">A review of recent advances and key technologies in ocean thermal energy conversion</a></h4>
@@ -611,7 +651,7 @@
         </div>
         <h3 class="pub-year" id="co-authored-2018">2018</h3>
         <div class="publication-list" role="group" aria-labelledby="co-authored-2018">
-          <article class="publication">
+          <article class="publication" data-paper="IjCSPb-OGe4C">
           <a class="journal-cover" href="https://jour.hhu.edu.cn/hhdxxbzr/article/abstract/xb201803008" aria-label="Open article in Journal of Hohai University (Natural Sciences)"><img src="https://jour.hhu.edu.cn/uploadfile/cover/hhdxxbzr/2018_3_small.jpg" alt="Journal of Hohai University (Natural Sciences) journal cover" title="Journal of Hohai University (Natural Sciences) · Representative journal cover" width="90" height="120" referrerpolicy="no-referrer" /></a>
           <div>
             <h4 class="pub-title"><a href="https://jour.hhu.edu.cn/hhdxxbzr/article/abstract/xb201803008">Site selection and layout optimization of turbines in the Demonstration Project of Zhoushan Tidal Stream Energy</a></h4>
@@ -743,6 +783,78 @@
   </script>
     <script>
       (() => {
+        // Paper IDs stay attached to the article when the list is reordered.
+        const drawPapers = papers => {
+          if (!papers) return;
+          for (const article of document.querySelectorAll('article[data-paper]')) {
+            const id = article.dataset.paper;
+            const data = papers[id];
+            if (!data || !Number.isSafeInteger(data.citations) || data.citations < 0) continue;
+            const links = article.querySelector('.pub-links');
+            const previous = article.querySelector('.paper-years');
+            const key = JSON.stringify(data);
+            if (links.dataset.snapshot === key) continue;
+            const expanded = previous && !previous.hidden;
+            previous?.remove();
+            links.querySelector('.paper-cites')?.remove();
+            links.dataset.snapshot = key;
+
+            const group = document.createElement('div');
+            group.className = 'paper-cites';
+            const link = document.createElement('a');
+            link.textContent = 'Cited by ' + data.citations;
+            link.title = 'View on Google Scholar';
+            link.href = data.citations && /^\d+(,\d+)*$/.test(data.cites)
+              ? 'https://scholar.google.com/scholar?oi=bibs&hl=en&cites=' + data.cites
+              : 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=mx97udIAAAAJ&citation_for_view=mx97udIAAAAJ:' + encodeURIComponent(id);
+            group.append(link);
+            links.append(group);
+
+            const entries = Object.entries(data.annual || {}).sort();
+            if (!entries.length || !entries.every(([year, n]) =>
+              /^20\d{2}$/.test(year) && Number.isSafeInteger(n) && n >= 0)) continue;
+            const peak = Math.max(1, ...entries.map(([, n]) => n));
+            const chart = document.createElement('figure');
+            chart.className = 'paper-years';
+            chart.id = 'years-' + id;
+            chart.hidden = !expanded;
+            const heading = document.createElement('figcaption');
+            heading.textContent = 'Citations by year · Google Scholar';
+            const plot = document.createElement('div');
+            chart.append(heading, plot);
+            const toggle = document.createElement('button');
+            toggle.className = 'paper-trend';
+            toggle.type = 'button';
+            toggle.setAttribute('aria-label', 'Citations by year for ' + article.querySelector('.pub-title').textContent.trim());
+            toggle.setAttribute('aria-controls', chart.id);
+            toggle.setAttribute('aria-expanded', String(!chart.hidden));
+            toggle.title = entries.map(([y, n]) => y + ' · ' + n).join('\n');
+            toggle.addEventListener('click', () => {
+              chart.hidden = !chart.hidden;
+              toggle.setAttribute('aria-expanded', String(!chart.hidden));
+            });
+            let sum = 0;
+            for (const [year, n] of entries) {
+              sum += n;
+              const column = document.createElement('span');
+              const value = document.createElement('b');
+              value.textContent = n;
+              const bar = document.createElement('i');
+              bar.setAttribute('aria-hidden', 'true');
+              bar.style.setProperty('--share', n / peak);
+              const label = document.createElement('time');
+              label.dateTime = label.textContent = year;
+              column.append(value, bar, label);
+              plot.append(column);
+              toggle.append(bar.cloneNode());
+            }
+            if (sum !== data.citations) {
+              chart.append('Google Scholar shows ' + sum + ' citations by year and ' + data.citations + ' in total.');
+            }
+            group.append(toggle);
+            links.after(chart);
+          }
+        };
         const drawAnnual = annual => {
           const entries = Object.entries(annual || {}).sort();
           if (!entries.length || !entries.every(([year, count]) =>
@@ -780,6 +892,7 @@
           if (stamp < document.querySelector('[data-checked]').dateTime) return false;
           const date = new Date(data.checked + 'T00:00:00Z');
           if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== data.checked || !drawAnnual(data.annual)) return false;
+          drawPapers(data.papers);
           document.querySelectorAll('[data-scholar]').forEach(el => {
             el.textContent = data[el.dataset.scholar].toLocaleString('en-US') + (el.dataset.suffix || '');
           });
